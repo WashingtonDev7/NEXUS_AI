@@ -1,8 +1,10 @@
 def resumir(texto):
+
+    if not texto:
+        return ""
+
     texto = texto.replace("\n", " ")
+    texto = " ".join(texto.split())
 
-    palavras = texto.split()
+    return texto
 
-    resumo = " ".join(palavras[:150])
-
-    return resumo

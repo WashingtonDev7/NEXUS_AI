@@ -1,6 +1,7 @@
 from internet.buscador import pesquisar
 from internet.coletor import coletar
 from internet.resumo import resumir
+from cerebro.analisador import AnalisadorNexus
 
 
 class ExecutorNexus:
@@ -15,33 +16,57 @@ class ExecutorNexus:
                     "Chamando módulo de internet..."
                 )
 
-                resultados = pesquisar(estado.pergunta)
-
-                estado.informacoes.append(
-                    f"Links encontrados: {resultados}"
+                resultados = pesquisar(
+                    estado.pergunta
                 )
 
-                if resultados:
+                fontes = []
 
-                    primeira_fonte = resultados[0]
+                total_resultados = len(resultados)
 
-                    estado.informacoes.append(
-                        "Lendo primeira fonte..."
+                for indice, link in enumerate(
+                    resultados,
+                    start=1
+                ):
+
+                    print(
+                        f"Lendo fonte {indice}/{total_resultados}..."
                     )
 
-                    conteudo = coletar(primeira_fonte)
+                    conteudo = coletar(link)
 
-                    estado.informacoes.append(
-                        "Gerando resumo..."
+                    if conteudo:
+                        fontes.append(conteudo)
+
+                print(
+                    f"Fontes válidas: {len(fontes)}"
+                )
+
+                if fontes:
+
+                    analisador = AnalisadorNexus()
+
+                    print(
+                        "Analisando fontes com Ollama..."
                     )
 
-                    resumo_final = resumir(conteudo)
+                    analise = analisador.analisar(
+                        estado.pergunta,
+                        fontes
+                    )
 
                     estado.informacoes.append(
-                        resumo_final
+                        analise
+                    )
+
+                else:
+
+                    estado.informacoes.append(
+                        "Nenhuma fonte válida foi encontrada."
                     )
 
             else:
+
                 estado.informacoes.append(
                     f"Executado: {tarefa}"
                 )

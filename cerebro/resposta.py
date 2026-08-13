@@ -1,32 +1,56 @@
-class GeradorResposta:
+class RespostaNexus:
 
     def gerar(self, estado):
 
-        if estado.informacoes:
+        if not estado:
+            return "Não foi possível gerar uma resposta."
 
-            informacoes_uteis = []
+        informacoes = estado.informacoes
 
-            for info in estado.informacoes:
+        for informacao in informacoes:
 
-                if (
-                    "Chamando módulo" not in info
-                    and "Links encontrados" not in info
-                    and "Lendo primeira fonte" not in info
-                    and "Gerando resumo" not in info
-                    and "Executado:" not in info
-                    and "Pensamento inicial" not in info
-                ):
-                    informacoes_uteis.append(info)
+            if not isinstance(informacao, dict):
+                continue
 
-            if informacoes_uteis:
-                resposta = "\n\n".join(informacoes_uteis)
+            if informacao.get("tipo") == "analise":
 
-            else:
-                resposta = "Processamento concluído, mas não encontrei uma resposta útil."
+                resposta_extraida = informacao.get(
+                    "resposta_extraida"
+                )
 
-        else:
-            resposta = "Não encontrei informações suficientes."
+                if resposta_extraida is not None:
 
-        estado.resposta = resposta
+                    if (
+                        estado.compreensao
+                        and estado.compreensao.get("entidade") == "terra"
+                        and estado.compreensao.get("objeto") == "idade"
+                    ):
 
-        return estado
+                        anos = int(resposta_extraida)
+
+                        bilhoes = anos / 1_000_000_000
+
+                        return (
+                            f"A Terra tem aproximadamente "
+                            f"{bilhoes:.2f} bilhões de anos."
+                        )
+
+                evidencias = informacao.get(
+                    "evidencias",
+                    []
+                )
+
+                if evidencias:
+
+                    return (
+                        "Encontrei informações relevantes: "
+                        + "; ".join(
+                            str(evidencia)
+                            for evidencia in evidencias
+                        )
+                    )
+
+        return (
+            "Não encontrei informações suficientes "
+            "para gerar uma resposta."
+        )

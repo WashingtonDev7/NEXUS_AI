@@ -1,4 +1,9 @@
-from .banco import salvar, lembrar
+from .banco import (
+    salvar,
+    lembrar,
+    salvar_conhecimento,
+    buscar_conhecimento
+)
 
 
 def guardar_informacao(pergunta, resposta):
@@ -7,8 +12,32 @@ def guardar_informacao(pergunta, resposta):
 
 
 def buscar_memoria(pergunta):
-    resultado = lembrar(pergunta)
-    return resultado
+    return lembrar(pergunta)
+
+
+def guardar_conhecimento(
+    entidade,
+    relacao,
+    valor,
+    contexto=None,
+    origem=None
+):
+    salvar_conhecimento(
+        entidade,
+        relacao,
+        valor,
+        contexto,
+        origem
+    )
+
+    print(
+        f"NEXUS_AI: Conhecimento guardado: "
+        f"{entidade} → {relacao} → {valor}"
+    )
+
+
+def buscar_conhecimento_semantico(entidade):
+    return buscar_conhecimento(entidade)
 
 
 print("Sistema de memória carregado!")

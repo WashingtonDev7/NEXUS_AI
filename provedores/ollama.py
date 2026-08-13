@@ -29,12 +29,12 @@ class ProvedorOllama(ProvedorIA):
         comando = [
             "ollama",
             "run",
-            self.modelo,
-            prompt
+            self.modelo
         ]
 
         resultado = subprocess.run(
             comando,
+            input=prompt,
             capture_output=True,
             text=True
         )

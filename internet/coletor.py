@@ -8,9 +8,20 @@ def coletar(url):
 
         resposta = requests.get(
             url,
-            timeout=10,
+            timeout=15,
             headers={
-                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NEXUS_AI/1.0"
+                "User-Agent": (
+                    "Mozilla/5.0 "
+                    "(X11; Linux x86_64) "
+                    "AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) "
+                    "Chrome/131.0 Safari/537.36"
+                ),
+                "Accept": (
+                    "text/html,application/xhtml+xml,"
+                    "application/xml;q=0.9,*/*;q=0.8"
+                ),
+                "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"
             }
         )
 
@@ -21,8 +32,7 @@ def coletar(url):
             "html.parser"
         )
 
-        # Remove elementos que normalmente
-        # não fazem parte da notícia.
+        # Remove elementos que não são conteúdo.
         for elemento in pagina([
             "script",
             "style",
@@ -35,112 +45,33 @@ def coletar(url):
             "form",
             "iframe"
         ]):
+
             elemento.decompose()
 
-        # Remove elementos relacionados a publicidade,
-        # assinatura e navegação.
-        palavras_irrelevantes = [
-            "advert",
-            "ads",
-            "publicidade",
-            "pub",
-            "banner",
-            "newsletter",
-            "assinatura",
-            "subscribe",
-            "subscription",
-            "cookie",
-            "cookies",
-            "menu",
-            "social",
-            "share"
-        ]
-
-        for elemento in pagina.find_all(
-            ["div", "section", "aside"]
-        ):
-
-            classes = " ".join(
-                elemento.get("class", [])
-            ).lower()
-
-            identificador = (
-                elemento.get("id", "")
-                .lower()
-            )
-
-            texto_identificador = (
-                classes + " " + identificador
-            )
-
-            if any(
-                palavra in texto_identificador
-                for palavra in palavras_irrelevantes
-            ):
-                elemento.decompose()
-
-        # Procura primeiro o conteúdo principal.
+        # Tenta encontrar o conteúdo principal.
         principal = (
             pagina.find("article")
             or pagina.find("main")
+            or pagina.find("body")
         )
 
-        if principal:
+        if not principal:
+            return ""
 
-            titulo = principal.find("h1")
+        texto = principal.get_text(
+            separator=" ",
+            strip=True
+        )
 
-            texto = principal.get_text(
-                separator=" ",
-                strip=True
-            )
+        # Normaliza espaços.
+        texto = " ".join(
+            texto.split()
+        )
 
-            if titulo:
-
-                titulo_texto = titulo.get_text(
-                    " ",
-                    strip=True
-                )
-
-                if titulo_texto not in texto:
-
-                    texto = (
-                        titulo_texto
-                        + " "
-                        + texto
-                    )
-
-        else:
-
-            titulo = pagina.find("h1")
-
-            texto = pagina.get_text(
-                separator=" ",
-                strip=True
-            )
-
-            if titulo:
-
-                titulo_texto = titulo.get_text(
-                    " ",
-                    strip=True
-                )
-
-                if titulo_texto not in texto:
-
-                    texto = (
-                        titulo_texto
-                        + " "
-                        + texto
-                    )
-
-        # Remove espaços duplicados.
-        texto = " ".join(texto.split())
-
-        # Rejeita páginas que claramente não
-        # possuem conteúdo útil.
         if len(texto) < 200:
             return ""
 
+        # Proteção contra páginas de erro.
         mensagens_erro = [
             "access denied",
             "403 forbidden",
@@ -163,5 +94,9 @@ def coletar(url):
         return texto
 
     except Exception as erro:
+
+        print(
+            f"Erro ao coletar {url}: {erro}"
+        )
 
         return ""

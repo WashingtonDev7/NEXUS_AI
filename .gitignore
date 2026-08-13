@@ -8,3 +8,8 @@ venv/
 *.pth
 *.pt
 *.log
+
+# Backups e arquivos da IDE
+*.backup
+*.antes_*
+.idea/

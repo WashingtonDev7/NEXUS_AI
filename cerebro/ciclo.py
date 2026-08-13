@@ -1,3 +1,5 @@
+from cerebro.percepcao import Percepcao
+from cerebro.compreensao import Compreensao
 from cerebro.pensamento import PensamentoNexus
 from cerebro.planejador import PlanejadorNexus
 from cerebro.executor import ExecutorNexus
@@ -11,39 +13,58 @@ class CicloNexus:
 
     def __init__(self):
         self.roteador = RoteadorIA()
+        self.percepcao = Percepcao()
+        self.compreensao = Compreensao()
 
     def processar(self, pergunta):
 
         print("\n=== CICLO DA NEXUS ===")
 
-        # 1. Pensamento
+        # 1. Percepção
+        percepcao = self.percepcao.processar(pergunta)
+
+        print(f"Percepção: {percepcao}")
+
+        # 2. Compreensão semântica
+        compreensao = self.compreensao.analisar(percepcao)
+
+        print(f"Compreensão: {compreensao}")
+
+        # 3. Pensamento
         pensamento = PensamentoNexus(pergunta)
         estado = pensamento.analisar()
 
-        # 2. Planejamento
+        # Guardar percepção e compreensão no estado
+        estado.percepcao = percepcao
+        estado.compreensao = compreensao
+
+        # 4. Planejamento
         planejador = PlanejadorNexus()
         estado = planejador.criar_plano(estado)
 
-        # 3. Escolha do recurso
+        print("\n=== PLANO DA NEXUS ===")
+
+        for numero, etapa in enumerate(estado.plano, 1):
+            print(f"{numero}. {etapa}")
+
+        print("=== FIM DO PLANO ===")
+
+        # 5. Escolha do recurso
         recurso = self.roteador.decidir_recurso(pergunta)
+        provedor = self.roteador.escolher(pergunta)
 
-        print(f"Recurso escolhido: {recurso}")
+        print(f"\nRecurso escolhido: {recurso}")
 
-        # 4. Execução
-        # O Executor é responsável por executar
-        # pesquisa, coleta e processamento.
+        # 6. Execução
         executor = ExecutorNexus()
-        estado = executor.executar(estado)
+        estado = executor.executar(estado, provedor)
 
-        # 5. Avaliação
+        # 7. Avaliação
         avaliador = AvaliadorNexus()
         estado = avaliador.avaliar(estado)
 
-        # 6. Geração da resposta
+        # 8. Geração da resposta
         gerador = GeradorResposta()
         estado = gerador.gerar(estado)
 
         return estado.resposta
-
-
-

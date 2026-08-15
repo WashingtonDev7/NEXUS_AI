@@ -1,263 +1,53 @@
-import json
-import re
+"""
+Analisador de fontes da NEXUS.
+Recebe textos coletados da internet e gera uma resposta coerente via Ollama.
+"""
 
 from provedores.ollama import ProvedorOllama
 
 
 class AnalisadorNexus:
-    """
-    Módulo responsável por analisar as fontes coletadas
-    e extrair informações estruturadas para a NEXUS_AI.
-    """
 
     def __init__(self):
         self.provedor = ProvedorOllama()
 
-    def analisar(self, pergunta, fontes):
-
+    def analisar(self, pergunta: str, fontes: list) -> str:
         if not fontes:
-            return {
-                "tipo": "analise",
-                "resposta_extraida": None,
-                "candidatos": [],
-                "evidencias": [],
-                "lacunas": [
-                    "Nenhuma fonte válida encontrada."
-                ],
-                "ambiguidades": [],
-                "fontes": [],
-                "fontes_analisadas": 0
-            }
+            return "Não foram encontradas fontes para análise."
 
-        conteudo = "\n\n".join(fontes)
+        # Limita o tamanho total para não estourar o contexto do modelo pequeno
+        conteudos = []
+        total_chars = 0
+        limite = 6000  # ~1500-2000 tokens aproximadamente
 
-        print(
-            f"Fontes recebidas: {len(fontes)}"
-        )
+        for fonte in fontes:
+            if total_chars >= limite:
+                break
+            pedaco = fonte[:2000]
+            conteudos.append(pedaco)
+            total_chars += len(pedaco)
 
-        print(
-            f"Caracteres enviados ao Ollama: "
-            f"{len(conteudo)}"
-        )
+        texto_fontes = "\n\n---\n\n".join(conteudos)
 
-        print(
-            f"Palavras enviadas ao Ollama: "
-            f"{len(conteudo.split())}"
-        )
+        print(f"  → Fontes usadas: {len(conteudos)} | Caracteres: {total_chars}")
 
-        prompt = f"""
-Você é o módulo de análise da NEXUS_AI.
+        prompt = f"""Você é o módulo de análise da NEXUS_AI.
 
 Pergunta do usuário:
 {pergunta}
 
-Analise cuidadosamente as fontes fornecidas.
-
-REGRAS:
-
-1. Não invente informações.
-2. Use somente informações presentes nas fontes.
-3. Preserve números importantes.
-4. Extraia diretamente a resposta para a pergunta.
-5. Se não encontrar a resposta, use null.
-6. Responda SOMENTE com JSON.
-7. Não use Markdown.
-8. Não escreva explicações fora do JSON.
-
-FORMATO OBRIGATÓRIO:
-
-{{
-    "resposta_extraida": null,
-    "candidatos": [],
-    "evidencias": [],
-    "lacunas": [],
-    "ambiguidades": [],
-    "fontes": []
-}}
+Abaixo estão trechos de páginas da internet.
+Analise apenas o que for relevante para a pergunta.
+Ignore menus, anúncios, rodapés e conteúdo irrelevante.
+Não invente informações que não estejam nas fontes.
+Responda em português brasileiro de forma clara e direta.
 
 FONTES:
+{texto_fontes}
 
-{conteudo}
-"""
-
-        resposta = self.provedor.gerar(
-            prompt
-        ).strip()
-
-        resposta = self._limpar_resposta(
-            resposta
-        )
-
-        dados = self._extrair_json(
-            resposta
-        )
-
-        if dados is not None:
-
-            dados.setdefault(
-                "resposta_extraida",
-                None
-            )
-
-            dados.setdefault(
-                "candidatos",
-                []
-            )
-
-            dados.setdefault(
-                "evidencias",
-                []
-            )
-
-            dados.setdefault(
-                "lacunas",
-                []
-            )
-
-            dados.setdefault(
-                "ambiguidades",
-                []
-            )
-
-            dados.setdefault(
-                "fontes",
-                []
-            )
-
-            dados["tipo"] = "analise"
-
-            dados["fontes_analisadas"] = len(
-                fontes
-            )
-
-            return dados
-
-        print(
-            "Aviso: Ollama não retornou JSON válido."
-        )
-
-        return {
-            "tipo": "analise",
-            "resposta_extraida": None,
-            "candidatos": [],
-            "evidencias": [
-                resposta
-            ],
-            "lacunas": [
-                "A resposta do modelo não pôde "
-                "ser convertida para JSON."
-            ],
-            "ambiguidades": [],
-            "fontes": [],
-            "fontes_analisadas": len(fontes)
-        }
-
-    def _limpar_resposta(self, resposta):
-
-        if not resposta:
-            return ""
-
-        # Remove códigos ANSI do terminal.
-        resposta = re.sub(
-            r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])",
-            "",
-            resposta
-        )
-
-        # Remove caracteres de controle.
-        resposta = "".join(
-            caractere
-            for caractere in resposta
-            if caractere in "\n\r\t"
-            or ord(caractere) >= 32
-        )
-
-        resposta = resposta.strip()
-
-        # Remove blocos Markdown.
-        resposta = re.sub(
-            r"^```(?:json)?\s*",
-            "",
-            resposta,
-            flags=re.IGNORECASE
-        )
-
-        resposta = re.sub(
-            r"\s*```$",
-            "",
-            resposta
-        )
-
-        return resposta.strip()
-
-    def _extrair_json(self, resposta):
-
-        if not resposta:
-            return None
-
-        # Primeira tentativa:
-        # resposta inteira.
-        try:
-
-            dados = json.loads(
-                resposta
-            )
-
-            if isinstance(dados, dict):
-                return dados
-
-        except json.JSONDecodeError:
-            pass
-
-        # Segunda tentativa:
-        # localizar o primeiro objeto JSON.
-        inicio = resposta.find("{")
-        fim = resposta.rfind("}")
-
-        if inicio == -1:
-            return None
-
-        if fim == -1:
-            return None
-
-        if fim <= inicio:
-            return None
-
-        trecho = resposta[
-            inicio:fim + 1
-        ]
+RESPOSTA:"""
 
         try:
-
-            dados = json.loads(
-                trecho
-            )
-
-            if isinstance(dados, dict):
-                return dados
-
-        except json.JSONDecodeError:
-            pass
-
-        # Terceira tentativa:
-        # corrigir alguns caracteres
-        # problemáticos produzidos pelo modelo.
-        trecho = (
-            trecho
-            .replace("\x00", "")
-            .replace("\r", "")
-        )
-
-        try:
-
-            dados = json.loads(
-                trecho
-            )
-
-            if isinstance(dados, dict):
-                return dados
-
-        except json.JSONDecodeError:
-            return None
-
-        return None
+            return self.provedor.gerar(prompt)
+        except Exception as e:
+            return f"Erro ao analisar fontes: {e}"

@@ -1,37 +1,21 @@
-def classificar(pergunta):
+def classificar(pergunta: str) -> str:
     pergunta = pergunta.lower()
 
-    if any(palavra in pergunta for palavra in [
-        "python",
-        "código",
-        "programação",
-        "linux",
-        "github",
-        "programar"
+    if any(p in pergunta for p in [
+        "python", "código", "programação", "linux", "github", "programar"
     ]):
         return "programacao"
 
-    if any(palavra in pergunta for palavra in [
-        "universo",
-        "nasa",
-        "planeta",
-        "física",
-        "ciência"
+    if any(p in pergunta for p in [
+        "universo", "nasa", "planeta", "física", "ciência"
     ]):
         return "ciencia"
 
-    if any(palavra in pergunta for palavra in [
-        "notícia",
-        "hoje",
-        "aconteceu"
-    ]):
+    if any(p in pergunta for p in ["notícia", "hoje", "aconteceu"]):
         return "noticias"
 
-    if any(palavra in pergunta for palavra in [
-        "tecnologia",
-        "placa de vídeo",
-        "processador",
-        "software"
+    if any(p in pergunta for p in [
+        "tecnologia", "placa de vídeo", "processador", "software"
     ]):
         return "tecnologia"
 

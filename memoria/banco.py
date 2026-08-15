@@ -1,247 +1,109 @@
-import sqlite3
+"""
+Banco de dados SQLite da memória da NEXUS.
+"""
 
-CAMINHO_BANCO = "memoria/nexus.db"
+import sqlite3
+import os
+from datetime import datetime
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "nexus.db")
+
+
+def _conectar():
+    return sqlite3.connect(DB_PATH)
 
 
 def criar_banco():
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
+    conexao = _conectar()
     cursor = conexao.cursor()
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS memoria (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            pergunta TEXT,
-            resposta TEXT
-        )
+    CREATE TABLE IF NOT EXISTS memoria (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        chave TEXT NOT NULL,
+        valor TEXT NOT NULL,
+        criado_em TEXT,
+        atualizado_em TEXT
+    )
     """)
 
+    # Índice para busca mais rápida
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS conhecimento (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            entidade TEXT,
-            relacao TEXT,
-            valor TEXT,
-            contexto TEXT,
-            origem TEXT,
-            embedding TEXT
-        )
+    CREATE INDEX IF NOT EXISTS idx_memoria_chave ON memoria(chave)
     """)
 
-    colunas = [
-        linha[1]
-        for linha in cursor.execute(
-            "PRAGMA table_info(conhecimento)"
-        )
-    ]
+    conexao.commit()
+    conexao.close()
 
-    if "embedding" not in colunas:
 
+def salvar(chave: str, valor: str):
+    conexao = _conectar()
+    cursor = conexao.cursor()
+    agora = datetime.now().isoformat()
+
+    # Atualiza se já existir a mesma chave
+    cursor.execute("SELECT id FROM memoria WHERE chave = ?", (chave,))
+    existe = cursor.fetchone()
+
+    if existe:
         cursor.execute(
-            "ALTER TABLE conhecimento "
-            "ADD COLUMN embedding TEXT"
+            "UPDATE memoria SET valor = ?, atualizado_em = ? WHERE chave = ?",
+            (valor, agora, chave)
         )
-
-        print(
-            "NEXUS_AI: coluna embedding adicionada."
+    else:
+        cursor.execute(
+            "INSERT INTO memoria (chave, valor, criado_em, atualizado_em) VALUES (?, ?, ?, ?)",
+            (chave, valor, agora, agora)
         )
 
     conexao.commit()
     conexao.close()
 
 
-def salvar(pergunta, resposta):
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
+def lembrar_exato(chave: str) -> str | None:
+    conexao = _conectar()
     cursor = conexao.cursor()
-
-    cursor.execute(
-        """
-        INSERT INTO memoria
-        (pergunta, resposta)
-        VALUES (?, ?)
-        """,
-        (pergunta, resposta)
-    )
-
-    conexao.commit()
-    conexao.close()
-
-
-def lembrar(pergunta):
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
-    cursor = conexao.cursor()
-
-    cursor.execute(
-        """
-        SELECT resposta
-        FROM memoria
-        WHERE pergunta = ?
-        """,
-        (pergunta,)
-    )
-
+    cursor.execute("SELECT valor FROM memoria WHERE chave = ?", (chave,))
     resultado = cursor.fetchone()
-
     conexao.close()
-
-    if resultado:
-        return resultado[0]
-
-    return "Não encontrei essa informação."
+    return resultado[0] if resultado else None
 
 
-def salvar_conhecimento(
-    entidade,
-    relacao,
-    valor,
-    contexto=None,
-    origem=None,
-    embedding=None
-):
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
+def listar_tudo(limit: int = 50):
+    conexao = _conectar()
     cursor = conexao.cursor()
-
     cursor.execute(
-        """
-        INSERT INTO conhecimento
-        (
-            entidade,
-            relacao,
-            valor,
-            contexto,
-            origem,
-            embedding
-        )
-        VALUES (?, ?, ?, ?, ?, ?)
-        """,
-        (
-            entidade,
-            relacao,
-            valor,
-            contexto,
-            origem,
-            embedding
-        )
+        "SELECT chave, valor, atualizado_em FROM memoria ORDER BY id DESC LIMIT ?",
+        (limit,)
     )
-
-    conexao.commit()
-    conexao.close()
-
-    print(
-        f"NEXUS_AI: Conhecimento guardado: "
-        f"{entidade} → {relacao} → {valor}"
-    )
-
-
-def buscar_conhecimento(entidade):
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
-    cursor = conexao.cursor()
-
-    cursor.execute(
-        """
-        SELECT
-            entidade,
-            relacao,
-            valor,
-            contexto,
-            origem,
-            embedding
-        FROM conhecimento
-        WHERE entidade = ?
-        """,
-        (entidade,)
-    )
-
     resultados = cursor.fetchall()
-
     conexao.close()
-
     return resultados
 
 
-def buscar_todos_conhecimentos():
+def buscar_por_palavras(texto: str, limit: int = 5):
+    """Busca por palavras-chave (simples, sem embeddings)."""
+    palavras = [p.lower() for p in texto.split() if len(p) > 2]
+    if not palavras:
+        return []
 
-    conexao = sqlite3.connect(CAMINHO_BANCO)
+    conexao = _conectar()
     cursor = conexao.cursor()
-
-    cursor.execute(
-        """
-        SELECT
-            entidade,
-            relacao,
-            valor,
-            contexto,
-            origem,
-            embedding
-        FROM conhecimento
-        """
-    )
-
-    resultados = cursor.fetchall()
-
+    cursor.execute("SELECT chave, valor FROM memoria")
+    todos = cursor.fetchall()
     conexao.close()
 
-    return resultados
+    pontuados = []
+    for chave, valor in todos:
+        texto_mem = (chave + " " + valor).lower()
+        score = sum(1 for p in palavras if p in texto_mem)
+        if score > 0:
+            pontuados.append((score, chave, valor))
+
+    pontuados.sort(key=lambda x: x[0], reverse=True)
+    return [(c, v) for _, c, v in pontuados[:limit]]
 
 
-def buscar_todos_conhecimentos_com_embedding():
-
-    conexao = sqlite3.connect(CAMINHO_BANCO)
-    cursor = conexao.cursor()
-
-    cursor.execute(
-        """
-        SELECT
-            id,
-            entidade,
-            relacao,
-            valor,
-            contexto,
-            origem,
-            embedding
-        FROM conhecimento
-        WHERE embedding IS NOT NULL
-        """
-    )
-
-    resultados = cursor.fetchall()
-
-    conexao.close()
-
-    return resultados
-
-
-def buscar_conhecimento_semantico(termo):
-
-    resultados = buscar_todos_conhecimentos()
-
-    termo = termo.lower()
-
-    encontrados = []
-
-    for item in resultados:
-
-        entidade, relacao, valor, contexto, origem, embedding = item
-
-        texto = " ".join([
-            str(entidade or ""),
-            str(relacao or ""),
-            str(valor or ""),
-            str(contexto or ""),
-            str(origem or "")
-        ]).lower()
-
-        if termo in texto:
-
-            encontrados.append(item)
-
-    return encontrados
-
-
+# Inicializa o banco ao importar
 criar_banco()
-
 print("Memória da NEXUS_AI pronta!")

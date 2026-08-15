@@ -1,10 +1,9 @@
-from .ollama import ProvedorOllama
+from provedores.ollama import ProvedorOllama
 
 
 class CatalogoProvedores:
 
     def __init__(self):
-
         self.provedores = {
             "ollama": ProvedorOllama()
         }
@@ -22,26 +21,16 @@ class CatalogoProvedores:
         }
 
     def listar(self):
-
         return list(self.provedores.keys())
 
-    def obter(self, nome):
-
+    def obter(self, nome: str):
         return self.provedores.get(nome)
 
     def disponiveis(self):
+        return [
+            nome for nome, p in self.provedores.items()
+            if p.disponivel()
+        ]
 
-        resultado = []
-
-        for nome, provedor in self.provedores.items():
-
-            if provedor.disponivel():
-                resultado.append(nome)
-
-        return resultado
-
-    def capacidade(self, nome, tarefa):
-
-        dados = self.capacidades.get(nome, {})
-
-        return dados.get(tarefa, False)
+    def capacidade(self, nome: str, tarefa: str) -> bool:
+        return self.capacidades.get(nome, {}).get(tarefa, False)

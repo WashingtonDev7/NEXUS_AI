@@ -1,102 +1,85 @@
+"""
+Coletor de conteúdo de páginas web da NEXUS.
+"""
+
 import requests
 from bs4 import BeautifulSoup
 
 
-def coletar(url):
-
+def coletar(url: str) -> str:
     try:
-
         resposta = requests.get(
             url,
-            timeout=15,
+            timeout=12,
             headers={
-                "User-Agent": (
-                    "Mozilla/5.0 "
-                    "(X11; Linux x86_64) "
-                    "AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) "
-                    "Chrome/131.0 Safari/537.36"
-                ),
-                "Accept": (
-                    "text/html,application/xhtml+xml,"
-                    "application/xml;q=0.9,*/*;q=0.8"
-                ),
-                "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"
-            }
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NEXUS_AI/2.0"
+            },
+            allow_redirects=True
         )
-
         resposta.raise_for_status()
 
-        pagina = BeautifulSoup(
-            resposta.text,
-            "html.parser"
-        )
+        # Tenta detectar encoding
+        if resposta.encoding is None or resposta.encoding.lower() == "iso-8859-1":
+            resposta.encoding = resposta.apparent_encoding or "utf-8"
 
-        # Remove elementos que não são conteúdo.
-        for elemento in pagina([
-            "script",
-            "style",
-            "noscript",
-            "svg",
-            "nav",
-            "footer",
-            "header",
-            "aside",
-            "form",
-            "iframe"
+        pagina = BeautifulSoup(resposta.text, "html.parser")
+
+        # Remove elementos inúteis
+        for tag in pagina([
+            "script", "style", "noscript", "svg", "nav",
+            "footer", "header", "aside", "form", "iframe",
+            "button", "input"
         ]):
+            tag.decompose()
 
-            elemento.decompose()
+        # Remove por classes/ids comuns de lixo
+        palavras_lixo = [
+            "advert", "ads", "publicidade", "banner", "newsletter",
+            "assinatura", "subscribe", "cookie", "menu", "sidebar",
+            "footer", "header", "nav", "popup", "modal", "share"
+        ]
+        for el in pagina.find_all(True):
+            classes = " ".join(el.get("class", [])).lower()
+            id_ = (el.get("id") or "").lower()
+            if any(p in classes or p in id_ for p in palavras_lixo):
+                el.decompose()
 
-        # Tenta encontrar o conteúdo principal.
+        # Prioriza conteúdo principal
         principal = (
             pagina.find("article")
             or pagina.find("main")
-            or pagina.find("body")
+            or pagina.find(attrs={"role": "main"})
         )
 
-        if not principal:
-            return ""
+        if principal:
+            texto = principal.get_text(separator=" ", strip=True)
+            titulo = principal.find("h1")
+        else:
+            texto = pagina.get_text(separator=" ", strip=True)
+            titulo = pagina.find("h1")
 
-        texto = principal.get_text(
-            separator=" ",
-            strip=True
-        )
+        if titulo:
+            titulo_txt = titulo.get_text(" ", strip=True)
+            if titulo_txt and titulo_txt not in texto:
+                texto = titulo_txt + " " + texto
 
-        # Normaliza espaços.
-        texto = " ".join(
-            texto.split()
-        )
+        # Limpa espaços
+        texto = " ".join(texto.split())
 
         if len(texto) < 200:
             return ""
 
-        # Proteção contra páginas de erro.
-        mensagens_erro = [
-            "access denied",
-            "403 forbidden",
-            "404 not found",
-            "enable javascript",
-            "captcha",
-            "verify you are human",
-            "page not found",
-            "error occurred"
+        # Filtra páginas de erro
+        erros = [
+            "access denied", "403 forbidden", "404 not found",
+            "enable javascript", "captcha", "verify you are human",
+            "page not found", "error occurred", "just a moment"
         ]
-
-        texto_minusculo = texto.lower()
-
-        if any(
-            mensagem in texto_minusculo
-            for mensagem in mensagens_erro
-        ):
+        if any(e in texto.lower() for e in erros):
             return ""
 
-        return texto
+        # Limita tamanho
+        return texto[:8000]
 
-    except Exception as erro:
-
-        print(
-            f"Erro ao coletar {url}: {erro}"
-        )
-
+    except Exception:
         return ""

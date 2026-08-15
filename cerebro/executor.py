@@ -1,371 +1,154 @@
+"""
+Executor da NEXUS.
+Executa o plano definido pelo planejador.
+"""
+
+from cerebro.estado import EstadoPensamento
+from cerebro.analisador import AnalisadorNexus
+from provedores.ollama import ProvedorOllama
+from memoria.memoria import guardar_informacao, buscar_memoria, buscar_aproximado
 from internet.buscador import pesquisar
 from internet.coletor import coletar
-from cerebro.analisador import AnalisadorNexus
-from cerebro.resposta import RespostaNexus
-
-try:
-    from memoria.seletor_semantico import selecionar_conhecimento
-except ImportError:
-    selecionar_conhecimento = None
 
 
 class ExecutorNexus:
 
-    def executar(self, estado, provedor=None):
-
-        memoria_encontrada = False
-
-        for tarefa in estado.plano:
-
-            tarefa_lower = tarefa.lower()
-
-            # ==================================================
-            # 1. MEMÓRIA SEMÂNTICA
-            # ==================================================
-
-            if "memória semântica" in tarefa_lower:
-
-                print("\nConsultando memória semântica...")
-
-                if selecionar_conhecimento is None:
-
-                    print(
-                        "Módulo de memória semântica indisponível."
-                    )
-
-                    estado.informacoes.append({
-                        "tipo": "memoria_semantica",
-                        "encontrado": False,
-                        "resultados": []
-                    })
-
-                    continue
-
-                try:
-
-                    compreensao = (
-                        estado.compreensao or {}
-                    )
-
-                    entidade = compreensao.get(
-                        "entidade"
-                    )
-
-                    objeto = compreensao.get(
-                        "objeto"
-                    )
-
-                    consulta = estado.pergunta
-
-                    resultados_memoria = (
-                        selecionar_conhecimento(
-                            consulta,
-                            entidade=entidade,
-                            objeto=objeto,
-                            atributos=compreensao.get(
-                                "atributo"
-                            ),
-                            contexto=compreensao.get(
-                                "tempo"
-                            ),
-                            limite=5
-                        )
-                    )
-
-                    resultados_relevantes = []
-
-                    for resultado in resultados_memoria:
-
-                        if not resultado:
-                            continue
-
-                        resultado_entidade = ""
-                        resultado_relacao = ""
-                        resultado_valor = ""
-                        resultado_contexto = ""
-
-                        if isinstance(
-                            resultado,
-                            (tuple, list)
-                        ):
-
-                            if len(resultado) >= 4:
-
-                                resultado_entidade = (
-                                    str(resultado[0]).lower()
-                                )
-
-                                resultado_relacao = (
-                                    str(resultado[1]).lower()
-                                )
-
-                                resultado_valor = (
-                                    str(resultado[2]).lower()
-                                )
-
-                                resultado_contexto = (
-                                    str(resultado[3]).lower()
-                                )
-
-                        entidade_bate = (
-                            not entidade
-                            or entidade.lower()
-                            in resultado_entidade
-                            or entidade.lower()
-                            in resultado_valor
-                            or entidade.lower()
-                            in resultado_contexto
-                        )
-
-                        objeto_bate = (
-                            not objeto
-                            or objeto.lower()
-                            in resultado_entidade
-                            or objeto.lower()
-                            in resultado_relacao
-                            or objeto.lower()
-                            in resultado_valor
-                            or objeto.lower()
-                            in resultado_contexto
-                        )
-
-                        if entidade_bate and objeto_bate:
-
-                            resultados_relevantes.append(
-                                resultado
-                            )
-
-                    if resultados_relevantes:
-
-                        memoria_encontrada = True
-
-                        print(
-                            "Conhecimentos relevantes encontrados: "
-                            f"{len(resultados_relevantes)}"
-                        )
-
-                        estado.informacoes.append({
-                            "tipo": "memoria_semantica",
-                            "encontrado": True,
-                            "entidade": entidade,
-                            "objeto": objeto,
-                            "resultados":
-                                resultados_relevantes
-                        })
-
-                    else:
-
-                        print(
-                            "Nenhum conhecimento relevante "
-                            "encontrado na memória."
-                        )
-
-                        estado.informacoes.append({
-                            "tipo": "memoria_semantica",
-                            "encontrado": False,
-                            "entidade": entidade,
-                            "objeto": objeto,
-                            "resultados": []
-                        })
-
-                except Exception as erro:
-
-                    print(
-                        f"Erro ao consultar memória: {erro}"
-                    )
-
-                    estado.informacoes.append({
-                        "tipo": "memoria_semantica",
-                        "encontrado": False,
-                        "resultados": [],
-                        "erro": str(erro)
-                    })
-
-            # ==================================================
-            # 2. INTERNET
-            # ==================================================
-
-            elif "internet" in tarefa_lower:
-
-                if memoria_encontrada:
-
-                    print(
-                        "\nMemória semântica suficiente."
-                    )
-
-                    print(
-                        "Pesquisa na internet ignorada."
-                    )
-
-                    continue
-
-                print(
-                    "\nMemória insuficiente."
-                )
-
-                print(
-                    f"NEXUS pesquisando: "
-                    f"{estado.pergunta}"
-                )
-
-                estado.informacoes.append({
-                    "tipo": "internet",
-                    "status": "pesquisa_iniciada"
-                })
-
-                resultados = pesquisar(
-                    estado.pergunta
-                )
-
-                fontes = []
-
-                total_resultados = len(
-                    resultados
-                )
-
-                for indice, link in enumerate(
-                    resultados,
-                    start=1
-                ):
-
-                    print(
-                        f"Lendo fonte "
-                        f"{indice}/{total_resultados}..."
-                    )
-
-                    conteudo = coletar(
-                        link
-                    )
-
-                    if conteudo:
-
-                        fontes.append(
-                            conteudo
-                        )
-
-                print(
-                    f"Fontes válidas: "
-                    f"{len(fontes)}"
-                )
-
-                if fontes:
-
-                    analisador = AnalisadorNexus()
-
-                    print(
-                        "Analisando fontes com Ollama..."
-                    )
-
-                    analise = analisador.analisar(
-                        estado.pergunta,
-                        fontes
-                    )
-
-                    estado.informacoes.append(
-                        analise
-                    )
-
-                else:
-
-                    estado.informacoes.append({
-                        "tipo": "internet",
-                        "status": "sem_fontes",
-                        "mensagem":
-                            "Nenhuma fonte válida foi encontrada."
-                    })
-
-            # ==================================================
-            # 3. CONHECIMENTO INTERNO
-            # ==================================================
-
-            elif "conhecimento interno" in tarefa_lower:
-
-                if provedor is not None:
-
-                    print(
-                        f"Consultando provedor: "
-                        f"{provedor.nome}"
-                    )
-
-                    prompt = f"""
-Você é a NEXUS_AI.
+    def __init__(self):
+        self.provedor = ProvedorOllama()
+        self.analisador = AnalisadorNexus()
+
+    def executar(self, estado: EstadoPensamento) -> EstadoPensamento:
+        intencao = estado.intencao or "conversa"
+
+        if intencao == "memoria_guardar":
+            return self._executar_guardar(estado)
+
+        if intencao == "memoria_buscar":
+            return self._executar_buscar_memoria(estado)
+
+        if intencao == "pesquisa":
+            return self._executar_pesquisa(estado)
+
+        # conversa, codigo, resumo, analise → conhecimento interno + Ollama
+        return self._executar_conhecimento(estado)
+
+    # ------------------------------------------------------------------
+    def _executar_guardar(self, estado: EstadoPensamento) -> EstadoPensamento:
+        pergunta = estado.pergunta
+        texto = pergunta.lower()
+
+        # Extração simples de "meu nome é X"
+        if "meu nome é" in texto or "me chamo" in texto:
+            for sep in ["meu nome é", "me chamo", "eu sou"]:
+                if sep in texto:
+                    nome = pergunta.split(sep, 1)[-1].strip(" .!")
+                    guardar_informacao("Qual meu nome?", nome)
+                    estado.resposta = f"Entendido! Vou lembrar que seu nome é {nome}."
+                    estado.confianca += 30
+                    return estado
+
+        # Guardar genérico: "guarde que ..."
+        if "guarde" in texto or "salva" in texto or "anote" in texto:
+            conteudo = pergunta
+            for palavra in ["guarde que", "guarda que", "salva que", "anote que", "lembre que"]:
+                if palavra in texto:
+                    conteudo = pergunta.lower().split(palavra, 1)[-1].strip()
+                    break
+            chave = f"Nota: {conteudo[:60]}"
+            guardar_informacao(chave, conteudo)
+            estado.resposta = "Informação guardada na memória com sucesso."
+            estado.confianca += 25
+            return estado
+
+        estado.resposta = "Não consegui identificar exatamente o que devo guardar. Pode ser mais específico?"
+        return estado
+
+    # ------------------------------------------------------------------
+    def _executar_buscar_memoria(self, estado: EstadoPensamento) -> EstadoPensamento:
+        resultado = buscar_aproximado(estado.pergunta)
+
+        if resultado and resultado != "Não encontrei essa informação.":
+            estado.adicionar_info(resultado, origem="memoria")
+            estado.resposta = resultado
+            estado.confianca += 35
+        else:
+            estado.resposta = "Não encontrei nada sobre isso na minha memória ainda."
+            estado.confianca += 10
+
+        return estado
+
+    # ------------------------------------------------------------------
+    def _executar_pesquisa(self, estado: EstadoPensamento) -> EstadoPensamento:
+        estado.adicionar_info("Iniciando pesquisa na internet...", origem="executor")
+
+        try:
+            links = pesquisar(estado.pergunta)
+        except Exception as e:
+            estado.adicionar_info(f"Erro na busca: {e}", origem="executor")
+            links = []
+
+        if not links:
+            estado.adicionar_info("Nenhum link encontrado.", origem="executor")
+            # Fallback para conhecimento interno
+            return self._executar_conhecimento(estado)
+
+        fontes_conteudo = []
+        for i, link in enumerate(links[:4], 1):
+            print(f"  → Lendo fonte {i}/{min(len(links), 4)}: {link[:70]}...")
+            try:
+                conteudo = coletar(link)
+                if conteudo and len(conteudo) > 150:
+                    fontes_conteudo.append(conteudo)
+                    estado.adicionar_fonte(link)
+            except Exception:
+                continue
+
+        if not fontes_conteudo:
+            estado.adicionar_info("Não consegui extrair conteúdo útil das páginas.", origem="executor")
+            return self._executar_conhecimento(estado)
+
+        print(f"  → Analisando {len(fontes_conteudo)} fontes com Ollama...")
+        analise = self.analisador.analisar(estado.pergunta, fontes_conteudo)
+
+        if analise:
+            estado.adicionar_info(analise, origem="analise")
+            estado.resposta = analise
+            estado.confianca += 25
+        else:
+            estado.adicionar_info("A análise não retornou conteúdo útil.", origem="executor")
+
+        return estado
+
+    # ------------------------------------------------------------------
+    def _executar_conhecimento(self, estado: EstadoPensamento) -> EstadoPensamento:
+        # Primeiro tenta memória aproximada
+        memoria = buscar_aproximado(estado.pergunta)
+        if memoria and memoria != "Não encontrei essa informação.":
+            estado.adicionar_info(memoria, origem="memoria")
+
+        prompt = f"""Você é a NEXUS_AI.
+
+Responda à pergunta do usuário de forma clara, natural e objetiva em português brasileiro.
+Não invente informações. Se não souber, diga que não tem certeza.
 
 Pergunta do usuário:
 {estado.pergunta}
 
-Percepção:
-{estado.percepcao}
+Resposta:"""
 
-Compreensão:
-{estado.compreensao}
-
-Objetivo:
-{estado.objetivo}
-
-Informações disponíveis:
-{estado.informacoes}
-
-Responda de forma clara, útil e objetiva.
-"""
-
-                    resposta = provedor.gerar(
-                        prompt
-                    )
-
-                    estado.informacoes.append({
-                        "tipo": "conhecimento_interno",
-                        "resposta": resposta
-                    })
-
-                else:
-
-                    estado.informacoes.append({
-                        "tipo": "erro",
-                        "mensagem":
-                            "Nenhum provedor de IA disponível."
-                    })
-
-            # ==================================================
-            # 4. OUTRAS TAREFAS
-            # ==================================================
-
-            else:
-
-                estado.informacoes.append({
-                    "tipo": "execucao",
-                    "tarefa": tarefa
-                })
-
-        # ==================================================
-        # 5. GERAR RESPOSTA FINAL
-        # ==================================================
-
+        print("  → Consultando modelo local (Ollama)...")
         try:
-
-            resposta_final = RespostaNexus().gerar(
-                estado
-            )
-
-            estado.informacoes.append({
-                "tipo": "resposta_final",
-                "resposta": resposta_final
-            })
-
-            estado.resposta = resposta_final
-
-        except Exception as erro:
-
-            print(
-                f"Erro ao gerar resposta final: {erro}"
-            )
-
-            estado.informacoes.append({
-                "tipo": "erro",
-                "mensagem":
-                    f"Erro ao gerar resposta final: {erro}"
-            })
-
-        estado.confianca += 10
+            resposta = self.provedor.gerar(prompt)
+            if resposta and "Erro no Ollama" not in resposta:
+                estado.adicionar_info(resposta, origem="ollama")
+                estado.resposta = resposta
+                estado.confianca += 20
+            else:
+                estado.resposta = (
+                    "No momento não consegui gerar uma resposta com o modelo local. "
+                    "Verifique se o Ollama está rodando (ollama serve)."
+                )
+        except Exception as e:
+            estado.resposta = f"Erro ao consultar o modelo: {e}"
 
         return estado
-

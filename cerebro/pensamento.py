@@ -1,21 +1,36 @@
+"""
+Módulo de Pensamento inicial da NEXUS.
+Cria o EstadoPensamento a partir da percepção e compreensão.
+"""
+
 from cerebro.estado import EstadoPensamento
+from cerebro.percepcao import perceber
+from cerebro.compreensao import compreender
 
 
 class PensamentoNexus:
-    def __init__(self, pergunta):
-        self.estado = EstadoPensamento(pergunta)
+    def __init__(self, pergunta: str):
+        self.pergunta = pergunta
 
-    def analisar(self):
-        self.estado.objetivo = "Entender e resolver a pergunta"
+    def analisar(self) -> EstadoPensamento:
+        percepcao = perceber(self.pergunta)
+        intencao, objetivo = compreender(percepcao["texto_limpo"])
 
-        self.estado.plano.append(
-            "Analisar a pergunta recebida"
+        estado = EstadoPensamento(
+            pergunta=percepcao["texto_limpo"]
+        )
+        estado.objetivo = objetivo
+        estado.intencao = intencao
+        estado.metadados["percepcao"] = percepcao
+        estado.confianca = 15.0
+
+        estado.adicionar_info(
+            f"Intenção detectada: {intencao}",
+            origem="pensamento"
+        )
+        estado.adicionar_info(
+            f"Objetivo: {objetivo}",
+            origem="pensamento"
         )
 
-        self.estado.informacoes.append(
-            "Pensamento inicial criado"
-        )
-
-        self.estado.confianca = 10
-
-        return self.estado
+        return estado

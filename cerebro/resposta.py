@@ -1,56 +1,45 @@
-class RespostaNexus:
+"""
+Gerador de Resposta final da NEXUS.
+Limpa e organiza as informações para entregar ao usuário.
+"""
 
-    def gerar(self, estado):
+from cerebro.estado import EstadoPensamento
 
-        if not estado:
-            return "Não foi possível gerar uma resposta."
 
-        informacoes = estado.informacoes
+class GeradorResposta:
 
-        for informacao in informacoes:
+    def gerar(self, estado: EstadoPensamento) -> EstadoPensamento:
+        # Se já existe uma resposta boa, só limpa
+        if estado.resposta and len(estado.resposta.strip()) > 30:
+            estado.resposta = estado.resposta.strip()
+            return estado
 
-            if not isinstance(informacao, dict):
+        # Filtra informações realmente úteis
+        uteis = []
+        for info in estado.informacoes:
+            # Remove metadados internos
+            if any(tag in info for tag in [
+                "[pensamento]", "[planejador]", "[avaliador]",
+                "Chamando módulo", "Plano criado", "Intenção detectada",
+                "Objetivo:", "Avaliação final"
+            ]):
                 continue
 
-            if informacao.get("tipo") == "analise":
+            # Remove o prefixo [origem]
+            if info.startswith("[") and "]" in info:
+                info = info.split("]", 1)[-1].strip()
 
-                resposta_extraida = informacao.get(
-                    "resposta_extraida"
-                )
+            if info and len(info) > 10:
+                uteis.append(info)
 
-                if resposta_extraida is not None:
+        if uteis:
+            # Pega a informação mais rica (geralmente a análise do Ollama)
+            resposta = max(uteis, key=len)
+            estado.resposta = resposta
+        else:
+            estado.resposta = (
+                "Não consegui encontrar informações suficientes "
+                "para responder com confiança. Pode reformular a pergunta?"
+            )
 
-                    if (
-                        estado.compreensao
-                        and estado.compreensao.get("entidade") == "terra"
-                        and estado.compreensao.get("objeto") == "idade"
-                    ):
-
-                        anos = int(resposta_extraida)
-
-                        bilhoes = anos / 1_000_000_000
-
-                        return (
-                            f"A Terra tem aproximadamente "
-                            f"{bilhoes:.2f} bilhões de anos."
-                        )
-
-                evidencias = informacao.get(
-                    "evidencias",
-                    []
-                )
-
-                if evidencias:
-
-                    return (
-                        "Encontrei informações relevantes: "
-                        + "; ".join(
-                            str(evidencia)
-                            for evidencia in evidencias
-                        )
-                    )
-
-        return (
-            "Não encontrei informações suficientes "
-            "para gerar uma resposta."
-        )
+        return estado

@@ -1,43 +1,46 @@
-from .banco import (
-    salvar,
-    lembrar,
-    salvar_conhecimento,
-    buscar_conhecimento
-)
+"""
+Interface de memória da NEXUS_AI.
+"""
+
+from memoria.banco import salvar, lembrar_exato, buscar_por_palavras, listar_tudo
 
 
-def guardar_informacao(pergunta, resposta):
-    salvar(pergunta, resposta)
-    print("NEXUS_AI: Informação guardada na memória.")
+def guardar_informacao(chave: str, valor: str):
+    salvar(chave, valor)
+    print(f"NEXUS_AI: Informação guardada → '{chave}'")
 
 
-def buscar_memoria(pergunta):
-    return lembrar(pergunta)
+def buscar_memoria(pergunta: str) -> str:
+    """Busca exata (compatibilidade com versão antiga)."""
+    resultado = lembrar_exato(pergunta)
+    if resultado:
+        return resultado
+    return "Não encontrei essa informação."
 
 
-def guardar_conhecimento(
-    entidade,
-    relacao,
-    valor,
-    contexto=None,
-    origem=None
-):
-    salvar_conhecimento(
-        entidade,
-        relacao,
-        valor,
-        contexto,
-        origem
-    )
+def buscar_aproximado(pergunta: str) -> str:
+    """
+    Busca mais inteligente:
+    1. Tenta match exato
+    2. Tenta por palavras-chave
+    """
+    # 1. Exato
+    exato = lembrar_exato(pergunta)
+    if exato:
+        return exato
 
-    print(
-        f"NEXUS_AI: Conhecimento guardado: "
-        f"{entidade} → {relacao} → {valor}"
-    )
+    # 2. Por palavras
+    resultados = buscar_por_palavras(pergunta, limit=3)
+    if resultados:
+        # Retorna o mais relevante
+        chave, valor = resultados[0]
+        return valor
+
+    return "Não encontrei essa informação."
 
 
-def buscar_conhecimento_semantico(entidade):
-    return buscar_conhecimento(entidade)
+def listar_memorias(limit: int = 20):
+    return listar_tudo(limit)
 
 
 print("Sistema de memória carregado!")

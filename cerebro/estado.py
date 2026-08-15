@@ -1,36 +1,38 @@
+from dataclasses import dataclass, field
+from typing import List, Optional, Dict, Any
+from datetime import datetime
+
+
+@dataclass
 class EstadoPensamento:
+    pergunta: str
+    objetivo: Optional[str] = None
+    intencao: Optional[str] = None          # conversa | pesquisa | memoria | ferramenta | codigo
+    plano: List[str] = field(default_factory=list)
+    informacoes: List[str] = field(default_factory=list)
+    fontes: List[str] = field(default_factory=list)
+    resposta: Optional[str] = None
+    confianca: float = 0.0
+    metadados: Dict[str, Any] = field(default_factory=dict)
+    criado_em: str = field(default_factory=lambda: datetime.now().isoformat())
 
-    def __init__(self, pergunta):
-        self.pergunta = pergunta
+    def adicionar_info(self, texto: str, origem: str = "sistema"):
+        if texto and texto.strip():
+            self.informacoes.append(f"[{origem}] {texto.strip()}")
 
-        # Percepção da entrada
-        self.percepcao = None
-
-        # Compreensão semântica
-        self.compreensao = None
-
-        # Objetivo definido pelo pensamento
-        self.objetivo = None
-
-        # Plano de execução
-        self.plano = []
-
-        # Informações coletadas/processadas
-        self.informacoes = []
-
-        # Resposta final
-        self.resposta = None
-
-        # Nível de confiança
-        self.confianca = 0
+    def adicionar_fonte(self, url: str):
+        if url and url not in self.fontes:
+            self.fontes.append(url)
 
     def mostrar(self):
-        print("=== ESTADO DA NEXUS ===")
-        print("Pergunta:", self.pergunta)
-        print("Percepção:", self.percepcao)
-        print("Compreensão:", self.compreensao)
-        print("Objetivo:", self.objetivo)
-        print("Plano:", self.plano)
-        print("Informações:", self.informacoes)
-        print("Confiança:", self.confianca)
-        print("=======================")
+        print("\n=== ESTADO DO NEXUS ===")
+        print(f"Pergunta : {self.pergunta}")
+        print(f"Objetivo : {self.objetivo}")
+        print(f"Intenção : {self.intencao}")
+        print(f"Plano    : {self.plano}")
+        print(f"Confiança: {self.confianca:.1f}%")
+        print(f"Fontes   : {len(self.fontes)}")
+        print(f"Infos    : {len(self.informacoes)}")
+        if self.resposta:
+            print(f"Resposta : {self.resposta[:200]}{'...' if len(self.resposta or '') > 200 else ''}")
+        print("=======================\n")

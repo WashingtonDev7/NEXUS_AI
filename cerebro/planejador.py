@@ -26,6 +26,14 @@ class PlanejadorNexus:
                 "Coletar e analisar fontes",
                 "Gerar resposta baseada nas fontes"
             ],
+            "video": [
+                "Analisar solicitação de vídeo",
+                "Usar referência visual se necessário",
+                "Enviar para o provedor de vídeo",
+                "Aguardar processamento do vídeo",
+                "Retornar vídeo gerado"
+            ],
+
             "imagem": [
                 "Analisar solicitação visual",
                 "Usar referência visual se necessário",

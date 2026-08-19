@@ -1,14 +1,26 @@
 from provedores.ollama import ProvedorOllama
+from provedores.gemini import ProvedorGemini
 
 
 class CatalogoProvedores:
 
     def __init__(self):
         self.provedores = {
+            "gemini": ProvedorGemini(),
             "ollama": ProvedorOllama()
         }
 
         self.capacidades = {
+            "gemini": {
+                "local": False,
+                "gratuito": True,
+                "pesquisa": False,
+                "programacao": True,
+                "resumo": True,
+                "analise": True,
+                "geral": True
+            },
+
             "ollama": {
                 "local": True,
                 "gratuito": True,

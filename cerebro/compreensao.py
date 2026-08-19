@@ -91,6 +91,10 @@ INTENCOES = {
     "memoria_buscar": [
         "o que voce lembra",
         "qual meu nome",
+        "qual e meu nome",
+        "quem sou eu",
+        "quem eu sou",
+        "voce sabe meu nome",
         "voce lembra",
         "lembra de",
         "o que eu te falei",
@@ -143,6 +147,18 @@ INTENCOES = {
         "explique",
         "explica",
         "diferenca entre",
+    ],
+
+    "video": [
+        "video",
+        "vídeo",
+        "filme",
+        "filmar",
+        "clipe",
+        "gravação",
+        "gravacao",
+        "animacao",
+        "animação",
     ],
 
     "imagem": [
@@ -270,6 +286,30 @@ def detectar_imagem(texto: str) -> bool:
 
 def classificar_intencao(texto: str) -> str:
     texto_lower = texto.lower().strip()
+
+    # --------------------------------------------------------------
+    # VÍDEO
+    # Deve ser detectado ANTES de imagem.
+    # Assim frases como:
+    # "crie um vídeo meu na praia"
+    # "faça um filme comigo"
+    # não serão confundidas com geração de imagem.
+    # --------------------------------------------------------------
+
+    palavras_video = [
+        "video",
+        "vídeo",
+        "filme",
+        "filmar",
+        "clipe",
+        "gravacao",
+        "gravação",
+        "animacao",
+        "animação",
+    ]
+
+    if any(p in texto_lower for p in palavras_video):
+        return "video"
 
     # --------------------------------------------------------------
     # IMAGEM
@@ -458,6 +498,9 @@ def definir_objetivo(
 
         "pesquisa":
             "Buscar informações atualizadas na internet e responder",
+
+        "video":
+            "Gerar um vídeo através do provedor de vídeo",
 
         "imagem":
             "Gerar uma imagem através do provedor de imagens",

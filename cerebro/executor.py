@@ -9,6 +9,7 @@ from provedores.ollama import ProvedorOllama
 from memoria.memoria import guardar_informacao, buscar_memoria, buscar_aproximado
 from internet.buscador import pesquisar
 from internet.coletor import coletar
+from media.gateway import gateway
 
 
 class ExecutorNexus:
@@ -28,6 +29,9 @@ class ExecutorNexus:
 
         if intencao == "pesquisa":
             return self._executar_pesquisa(estado)
+
+        if intencao == "imagem":
+            return self._executar_imagem(estado)
 
         # conversa, codigo, resumo, analise → conhecimento interno + Ollama
         return self._executar_conhecimento(estado)
@@ -116,6 +120,100 @@ class ExecutorNexus:
             estado.confianca += 25
         else:
             estado.adicionar_info("A análise não retornou conteúdo útil.", origem="executor")
+
+        return estado
+
+    # ------------------------------------------------------------------
+    def _executar_imagem(self, estado: EstadoPensamento) -> EstadoPensamento:
+        """
+        Gera uma imagem usando o Media Gateway.
+
+        A NEXUS recebe a solicitação do usuário e encaminha
+        para o provedor de imagem configurado.
+        """
+
+        print("  → Solicitação de imagem detectada.")
+        print("  → NEXUS → Media Gateway → provedor de imagem")
+
+        prompt = estado.pergunta
+
+        try:
+            # Se o pedido for uma imagem do próprio Washington,
+            # usa automaticamente a foto de referência.
+            texto_lower = prompt.lower()
+
+            referencias_pessoais = [
+                "minha", "meu", "mim", "eu", "me"
+            ]
+
+            palavras_visuais = [
+                "imagem", "foto", "fotografia"
+            ]
+
+            # Ações que indicam transformação visual do próprio usuário.
+            acoes_transformacao = [
+                "me transforme",
+                "me transforma",
+                "me transformar",
+                "me coloque",
+                "me coloca",
+                "me colocar",
+                "me faça",
+                "me faz",
+                "me fazer",
+                "crie eu",
+                "cria eu",
+                "criar eu",
+                "faça eu",
+                "faz eu",
+                "fazer eu",
+                "gere eu",
+                "gera eu",
+                "gerar eu",
+                "quero eu",
+                "coloque eu",
+                "coloca eu"
+            ]
+
+            usar_referencia = (
+                (
+                    any(p in texto_lower for p in referencias_pessoais)
+                    and any(p in texto_lower for p in palavras_visuais)
+                )
+                or any(p in texto_lower for p in acoes_transformacao)
+            )
+
+            resultado = gateway.gerar_imagem(
+                prompt=prompt,
+                largura=2048 if usar_referencia else 3840,
+                altura=2048 if usar_referencia else 2160,
+                usar_referencia=usar_referencia
+            )
+
+            if resultado.get("sucesso"):
+                dados = resultado.get("resultado", {})
+                arquivo = dados.get("arquivo", "arquivo não informado")
+
+                estado.resposta = (
+                    "Imagem gerada com sucesso!\n"
+                    f"Arquivo: {arquivo}"
+                )
+                estado.adicionar_info(
+                    f"Imagem gerada pelo provedor {resultado.get('provedor')}. "
+                    f"Arquivo: {arquivo}",
+                    origem="imagem"
+                )
+                estado.confianca += 40
+
+            else:
+                estado.resposta = (
+                    "Não consegui gerar a imagem no momento.\n"
+                    f"Motivo: {resultado.get('erro', 'erro desconhecido')}"
+                )
+                estado.confianca += 5
+
+        except Exception as erro:
+            estado.resposta = f"Erro ao gerar imagem: {erro}"
 
         return estado
 

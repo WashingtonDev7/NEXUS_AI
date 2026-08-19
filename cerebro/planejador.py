@@ -26,6 +26,12 @@ class PlanejadorNexus:
                 "Coletar e analisar fontes",
                 "Gerar resposta baseada nas fontes"
             ],
+            "imagem": [
+                "Analisar solicitação visual",
+                "Usar referência visual se necessário",
+                "Enviar diretamente ao provedor de imagem",
+                "Retornar imagem gerada"
+            ],
             "codigo": [
                 "Analisar pedido de código",
                 "Consultar conhecimento interno",

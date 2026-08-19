@@ -13,3 +13,10 @@ venv/
 *.backup
 *.antes_*
 .idea/
+
+# Arquivos de produção / mídia
+documentario_anunnaki/
+geracoes/
+tts/
+voz_fernando/
+media/

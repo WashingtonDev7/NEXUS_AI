@@ -8,6 +8,7 @@ from cerebro.analisador import AnalisadorNexus
 from provedores.ollama import ProvedorOllama
 from provedores.roteador import RoteadorIA
 from memoria.memoria import guardar_informacao, buscar_memoria, buscar_aproximado
+from memoria.seletor_semantico import selecionar_conhecimento
 from internet.buscador import pesquisar
 from internet.coletor import coletar
 from media.gateway import gateway
@@ -604,27 +605,102 @@ RESPOSTA:
 
     # ------------------------------------------------------------------
     def _executar_conhecimento(self, estado: EstadoPensamento) -> EstadoPensamento:
-        # Primeiro tenta memória aproximada
+        # ==============================================================
+        # 1. RECUPERA MEMÓRIA SEMÂNTICA
+        # ==============================================================
+
+        conhecimentos = []
+
+        try:
+            conhecimentos = selecionar_conhecimento(
+                estado.pergunta,
+                limite=5
+            )
+
+            if conhecimentos:
+                print(
+                    f"  → Memória semântica: "
+                    f"{len(conhecimentos)} conhecimento(s) encontrado(s)."
+                )
+
+                for item in conhecimentos:
+                    entidade, relacao, valor, contexto, origem = item
+
+                    estado.adicionar_info(
+                        f"{entidade} {relacao} {valor} "
+                        f"(contexto: {contexto}, origem: {origem})",
+                        origem="memoria_semantica"
+                    )
+
+        except Exception as erro:
+            print(
+                f"  → Memória semântica indisponível: {erro}"
+            )
+
+        # ==============================================================
+        # 2. MEMÓRIA TRADICIONAL
+        # ==============================================================
+
         memoria = buscar_aproximado(estado.pergunta)
 
         if memoria and memoria != "Não encontrei essa informação.":
-            estado.adicionar_info(memoria, origem="memoria")
+            estado.adicionar_info(
+                memoria,
+                origem="memoria"
+            )
+
+        # ==============================================================
+        # 3. CONSTRÓI O CONTEXTO DA MEMÓRIA
+        # ==============================================================
+
+        contexto_memoria = ""
+
+        if conhecimentos:
+            linhas = []
+
+            for item in conhecimentos:
+                entidade, relacao, valor, contexto, origem = item
+
+                linhas.append(
+                    f"- {entidade} {relacao} {valor} "
+                    f"(contexto: {contexto}; origem: {origem})"
+                )
+
+            contexto_memoria = "\n".join(linhas)
+
+        # ==============================================================
+        # 4. PROMPT PARA O MODELO
+        # ==============================================================
 
         prompt = f"""Você é a NEXUS_AI.
 
-Responda à pergunta do usuário de forma clara, natural e objetiva em português brasileiro.
-Não invente informações. Se não souber, diga que não tem certeza.
+Responda à pergunta do usuário de forma clara, natural e objetiva
+em português brasileiro.
 
-Pergunta do usuário:
+Use a memória interna abaixo quando ela for relevante.
+
+Não invente informações.
+Se a memória não responder à pergunta, não finja que ela responde.
+Se não souber, diga que não tem certeza.
+
+MEMÓRIA INTERNA:
+{contexto_memoria if contexto_memoria else "Nenhum conhecimento relevante encontrado."}
+
+PERGUNTA DO USUÁRIO:
 {estado.pergunta}
 
-Resposta:"""
+RESPOSTA:"""
 
-        # O roteador escolhe o melhor provedor disponível.
+        # ==============================================================
+        # 5. ROTEADOR
+        # ==============================================================
+
         provedor = self.roteador.escolher(estado.pergunta)
 
         if provedor:
-            print(f"  → Consultando provedor: {provedor.nome}...")
+            print(
+                f"  → Consultando provedor: {provedor.nome}..."
+            )
 
             try:
                 resposta = provedor.gerar(prompt)
@@ -634,18 +710,33 @@ Resposta:"""
                         resposta,
                         origem=provedor.nome.lower()
                     )
+
                     estado.resposta = resposta
                     estado.confianca += 20
+
                     return estado
 
-                print(f"  → {provedor.nome} falhou. Ativando fallback...")
+                print(
+                    f"  → {provedor.nome} falhou. "
+                    "Ativando fallback..."
+                )
 
             except Exception as erro:
-                print(f"  → Erro no {provedor.nome}: {erro}")
-                print("  → Ativando fallback...")
+                print(
+                    f"  → Erro no {provedor.nome}: {erro}"
+                )
 
-        # Fallback local: Ollama
-        print("  → Consultando modelo local (Ollama)...")
+                print(
+                    "  → Ativando fallback..."
+                )
+
+        # ==============================================================
+        # 6. FALLBACK LOCAL — OLLAMA
+        # ==============================================================
+
+        print(
+            "  → Consultando modelo local (Ollama)..."
+        )
 
         try:
             resposta = self.provedor.gerar(prompt)
@@ -655,8 +746,10 @@ Resposta:"""
                     resposta,
                     origem="ollama"
                 )
+
                 estado.resposta = resposta
                 estado.confianca += 20
+
             else:
                 estado.resposta = (
                     "No momento não consegui gerar uma resposta "
@@ -664,7 +757,8 @@ Resposta:"""
                 )
 
         except Exception as erro:
-            estado.resposta = f"Erro ao consultar os modelos: {erro}"
+            estado.resposta = (
+                f"Erro ao consultar os modelos: {erro}"
+            )
 
         return estado
-

@@ -1,18 +1,36 @@
 from provedores.ollama import ProvedorOllama
-from provedores.gemini import ProvedorGemini
 
 
 class CatalogoProvedores:
 
     def __init__(self):
+
         self.provedores = {
-            "gemini": ProvedorGemini(),
             "ollama": ProvedorOllama()
         }
 
+        # Gemini é opcional.
+        try:
+            from provedores.gemini import ProvedorGemini
+
+            gemini = ProvedorGemini()
+
+            if gemini.disponivel():
+                self.provedores["gemini"] = gemini
+                print("NEXUS_AI: Gemini disponível.")
+            else:
+                print("NEXUS_AI: Gemini indisponível. Usando Ollama.")
+
+        except Exception as erro:
+            print(
+                "NEXUS_AI: Gemini não carregado "
+                f"(opcional): {erro}"
+            )
+
         self.capacidades = {
-            "gemini": {
-                "local": False,
+
+            "ollama": {
+                "local": True,
                 "gratuito": True,
                 "pesquisa": False,
                 "programacao": True,
@@ -21,8 +39,8 @@ class CatalogoProvedores:
                 "geral": True
             },
 
-            "ollama": {
-                "local": True,
+            "gemini": {
+                "local": False,
                 "gratuito": True,
                 "pesquisa": False,
                 "programacao": True,
@@ -40,9 +58,13 @@ class CatalogoProvedores:
 
     def disponiveis(self):
         return [
-            nome for nome, p in self.provedores.items()
+            nome
+            for nome, p in self.provedores.items()
             if p.disponivel()
         ]
 
     def capacidade(self, nome: str, tarefa: str) -> bool:
-        return self.capacidades.get(nome, {}).get(tarefa, False)
+        return self.capacidades.get(
+            nome,
+            {}
+        ).get(tarefa, False)

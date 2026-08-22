@@ -4,6 +4,7 @@ Módulo de Compreensão da NEXUS_AI.
 Responsável por:
 - normalizar erros comuns de digitação;
 - identificar a intenção do usuário;
+- detectar pedidos de imagem e vídeo;
 - definir o objetivo da solicitação.
 """
 
@@ -31,6 +32,7 @@ CORRECOES = {
 
 def remover_acentos(texto: str) -> str:
     texto = unicodedata.normalize("NFD", texto)
+
     return "".join(
         c for c in texto
         if unicodedata.category(c) != "Mn"
@@ -40,18 +42,16 @@ def remover_acentos(texto: str) -> str:
 def normalizar_texto(texto: str) -> str:
     """
     Normaliza:
-    - letras minúsculas;
+    - letras minÃºsculas;
     - acentos;
     - erros comuns;
-    - espaços duplicados.
+    - espaÃ§os duplicados.
     """
 
     texto = texto.lower().strip()
 
-    # Remove acentos:
     texto = remover_acentos(texto)
 
-    # Corrige palavras conhecidas:
     palavras = texto.split()
 
     palavras_corrigidas = []
@@ -62,7 +62,6 @@ def normalizar_texto(texto: str) -> str:
 
     texto = " ".join(palavras_corrigidas)
 
-    # Espaços duplicados
     texto = re.sub(r"\s+", " ", texto)
 
     return texto.strip()
@@ -151,14 +150,11 @@ INTENCOES = {
 
     "video": [
         "video",
-        "vídeo",
         "filme",
         "filmar",
         "clipe",
-        "gravação",
         "gravacao",
         "animacao",
-        "animação",
     ],
 
     "imagem": [
@@ -223,15 +219,18 @@ def detectar_imagem(texto: str) -> bool:
     """
     Detecta pedidos de geração de imagem.
 
-    Exemplos reconhecidos:
+    Exemplos:
 
-    "faz uma imagem..."
-    "faca uma imagem..."
-    "cria uma foto..."
-    "gera uma arte..."
-    "desenha um robo..."
-    "fasa eu em uma praia..."
+    crie uma imagem
+    crie uma mulher
+    crie um gato
+    gere um alien
+    faça um robô
+    desenhe um guerreiro
+    cria uma cidade futurista
     """
+
+    texto = normalizar_texto(texto)
 
     palavras = texto.split()
 
@@ -245,18 +244,26 @@ def detectar_imagem(texto: str) -> bool:
         for palavra in SUBSTANTIVOS_IMAGEM
     )
 
+    # --------------------------------------------------------
     # Caso explícito:
+    # "crie uma imagem"
+    # "faça uma foto"
+    # --------------------------------------------------------
+
     if tem_verbo and tem_substantivo:
         return True
 
-    # Frases como:
-    # "desenha um robo"
-    # "cria um robo"
-    # "faz eu numa praia"
+    # --------------------------------------------------------
+    # Pedidos naturais:
     #
-    # Quando o usuário usa um verbo de criação,
-    # assumimos imagem se não houver sinal claro
-    # de pergunta/conversa.
+    # "crie uma mulher"
+    # "crie um gato"
+    # "gere um alien"
+    # "faça um robô"
+    #
+    # Se houver verbo de criação e não for uma pergunta,
+    # tratamos como geração de imagem.
+    # --------------------------------------------------------
 
     if tem_verbo:
 
@@ -272,8 +279,8 @@ def detectar_imagem(texto: str) -> bool:
         ]
 
         if not any(
-            palavra in texto
-            for palavra in indicadores_conversa
+            indicador in palavras
+            for indicador in indicadores_conversa
         ):
             return True
 
@@ -285,100 +292,158 @@ def detectar_imagem(texto: str) -> bool:
 # ============================================================
 
 def classificar_intencao(texto: str) -> str:
-    texto_lower = texto.lower().strip()
 
-    # --------------------------------------------------------------
-    # VÍDEO
-    # Deve ser detectado ANTES de imagem.
-    # Assim frases como:
-    # "crie um vídeo meu na praia"
-    # "faça um filme comigo"
-    # não serão confundidas com geração de imagem.
-    # --------------------------------------------------------------
+    texto_lower = normalizar_texto(texto)
 
-    palavras_video = [
-        "video",
-        "vídeo",
-        "filme",
-        "filmar",
-        "clipe",
-        "gravacao",
-        "gravação",
-        "animacao",
-        "animação",
+    # ========================================================
+    # 1. VIDEO EXPLICITO
+    # ========================================================
+    #
+    # Só classifica como vídeo quando o usuário realmente
+    # pede vídeo, filme, clipe ou animação.
+    #
+    # Palavras como "cinematográfico", "aparência de filme"
+    # ou "estilo de filme" NÃO significam vídeo.
+    #
+
+    pedidos_video = [
+        "crie um video",
+        "criar um video",
+        "cria um video",
+        "faca um video",
+        "fazer um video",
+        "faz um video",
+        "gere um video",
+        "gerar um video",
+        "gera um video",
+
+        "crie uma animacao",
+        "criar uma animacao",
+        "cria uma animacao",
+        "faca uma animacao",
+        "fazer uma animacao",
+        "faz uma animacao",
+
+        "crie um clipe",
+        "criar um clipe",
+        "cria um clipe",
+        "faca um clipe",
+        "fazer um clipe",
+        "faz um clipe",
+
+        "crie um filme",
+        "criar um filme",
+        "cria um filme",
+        "faca um filme",
+        "fazer um filme",
+        "faz um filme",
     ]
 
-    if any(p in texto_lower for p in palavras_video):
+    if any(
+        pedido in texto_lower
+        for pedido in pedidos_video
+    ):
         return "video"
 
-    # --------------------------------------------------------------
-    # IMAGEM
-    # Detecta pedidos explícitos e também frases naturais como:
-    # "uma imagem minha na praia"
-    # "uma foto de mim com robôs"
-    # "imagem minha em uma cidade futurista"
-    # --------------------------------------------------------------
+    # ========================================================
+    # 2. IMAGEM EXPLICITA
+    # ========================================================
 
-    palavras_imagem = [
-        "imagem", "foto", "fotografia", "desenho"
-    ]
-
-    referencias_pessoais = [
-        "minha", "meu", "mim", "eu", "me"
-    ]
-
-    if (
-        any(p in texto_lower for p in palavras_imagem)
-        and any(p in texto_lower for p in referencias_pessoais)
-    ):
-        return "imagem"
-
-    # Pedidos gerais de geração de imagem
     pedidos_imagem = [
         "crie uma imagem",
         "criar uma imagem",
         "cria uma imagem",
-        "faça uma imagem",
+        "faca uma imagem",
         "fazer uma imagem",
         "faz uma imagem",
         "gere uma imagem",
         "gerar uma imagem",
         "gera uma imagem",
+
         "crie uma foto",
         "criar uma foto",
         "cria uma foto",
-        "faça uma foto",
+        "faca uma foto",
         "fazer uma foto",
         "faz uma foto",
         "gere uma foto",
         "gerar uma foto",
         "gera uma foto",
+
         "crie uma fotografia",
-        "faça uma fotografia",
+        "criar uma fotografia",
+        "cria uma fotografia",
+        "faca uma fotografia",
+        "fazer uma fotografia",
         "gere uma fotografia",
+        "gerar uma fotografia",
+
+        "crie um desenho",
+        "cria um desenho",
+        "criar um desenho",
+        "faca um desenho",
+        "fazer um desenho",
+        "gere um desenho",
+        "gerar um desenho",
+
         "desenhe uma imagem",
         "desenhar uma imagem",
-        "faça um desenho",
-        "crie um desenho"
     ]
 
-    if any(p in texto_lower for p in pedidos_imagem):
+    if any(
+        pedido in texto_lower
+        for pedido in pedidos_imagem
+    ):
         return "imagem"
 
-    # --------------------------------------------------------------
-    # AÇÕES VISUAIS
-    # Permite frases naturais como:
-    # "crie eu como guerreiro"
-    # "me transforma em robô"
-    # "me coloca na praia"
-    # "quero eu como super saiyajin"
-    # --------------------------------------------------------------
+    # ========================================================
+    # 3. IMAGEM NATURAL
+    # ========================================================
+
+    if detectar_imagem(texto_lower):
+        return "imagem"
+
+    # ========================================================
+    # 4. IMAGEM COM REFERENCIA PESSOAL
+    # ========================================================
+
+    palavras_imagem = [
+        "imagem",
+        "foto",
+        "fotografia",
+        "desenho",
+    ]
+
+    referencias_pessoais = [
+        "minha",
+        "meu",
+        "mim",
+        "eu",
+        "me",
+    ]
+
+    if (
+        any(
+            p in texto_lower
+            for p in palavras_imagem
+        )
+        and
+        any(
+            p in texto_lower
+            for p in referencias_pessoais
+        )
+    ):
+        return "imagem"
+
+    # ========================================================
+    # 5. ACOES VISUAIS
+    # ========================================================
 
     acoes_visuais = [
         "crie eu",
         "cria eu",
         "criar eu",
-        "faça eu",
+        "faca eu",
         "faz eu",
         "fazer eu",
         "gere eu",
@@ -388,23 +453,25 @@ def classificar_intencao(texto: str) -> str:
         "me transforme",
         "me transforma",
         "me transformar",
+
         "me coloque",
         "me coloca",
         "me colocar",
-        "me faça",
+
+        "me faca",
         "me faz",
         "me fazer",
 
         "quero eu",
         "quero me",
+
         "coloque eu",
-        "coloca eu"
+        "coloca eu",
     ]
 
     elementos_visuais = [
         "guerreiro",
         "guerreira",
-        "robô",
         "robo",
         "armadura",
         "super saiyajin",
@@ -414,23 +481,17 @@ def classificar_intencao(texto: str) -> str:
         "cidade",
         "futurista",
         "cyberpunk",
-        "alienígena",
+        "alienigena",
         "alien",
-        "herói",
         "heroi",
-        "vilão",
         "vilao",
         "personagem",
-        "dragão",
         "dragao",
         "espacial",
-        "galáxia",
         "galaxia",
-        "fantasia"
+        "fantasia",
     ]
 
-    # Também reconhece referências visuais mesmo quando
-    # o usuário escreve com pequenas variações ou erros.
     referencias_fantasia = [
         "goku",
         "dragon ball",
@@ -443,7 +504,7 @@ def classificar_intencao(texto: str) -> str:
         "super saijin",
         "super sayajin",
         "anime",
-        "manga"
+        "manga",
     ]
 
     referencias_transformacao = [
@@ -457,31 +518,52 @@ def classificar_intencao(texto: str) -> str:
         "transformar",
         "transforme",
         "transforma",
-        "personagem"
+        "personagem",
     ]
 
-    if any(p in texto_lower for p in acoes_visuais):
+    if any(
+        p in texto_lower
+        for p in acoes_visuais
+    ):
+
         if (
-            any(p in texto_lower for p in elementos_visuais)
-            or any(p in texto_lower for p in referencias_fantasia)
-            or any(p in texto_lower for p in referencias_transformacao)
+            any(
+                p in texto_lower
+                for p in elementos_visuais
+            )
+            or
+            any(
+                p in texto_lower
+                for p in referencias_fantasia
+            )
+            or
+            any(
+                p in texto_lower
+                for p in referencias_transformacao
+            )
         ):
             return "imagem"
 
-
-    # --------------------------------------------------------------
-    # Demais intenções
-    # --------------------------------------------------------------
+    # ========================================================
+    # 6. DEMAIS INTENCOES
+    # ========================================================
 
     for intencao, palavras in INTENCOES.items():
-        if any(p in texto_lower for p in palavras):
+
+        if any(
+            p in texto_lower
+            for p in palavras
+        ):
             return intencao
+
+    # ========================================================
+    # 7. PERGUNTAS
+    # ========================================================
 
     if "?" in texto:
         return "pesquisa"
 
     return "conversa"
-
 
 def definir_objetivo(
     texto: str,
@@ -491,36 +573,36 @@ def definir_objetivo(
     mapa = {
 
         "memoria_guardar":
-            "Armazenar informação na memória de longo prazo",
+            "Armazenar informaÃ§Ã£o na memÃ³ria de longo prazo",
 
         "memoria_buscar":
-            "Recuperar informação da memória",
+            "Recuperar informaÃ§Ã£o da memÃ³ria",
 
         "pesquisa":
-            "Buscar informações atualizadas na internet e responder",
+            "Buscar informaÃ§Ãµes atualizadas na internet e responder",
 
         "video":
-            "Gerar um vídeo através do provedor de vídeo",
+            "Gerar um vídeo atravÃ©s do provedor de vídeo",
 
         "imagem":
-            "Gerar uma imagem através do provedor de imagens",
+            "Gerar uma imagem atravÃ©s do provedor de imagens",
 
         "codigo":
-            "Ajudar com programação e código",
+            "Ajudar com programaÃ§Ã£o e cÃ³digo",
 
         "resumo":
-            "Gerar um resumo claro do conteúdo",
+            "Gerar um resumo claro do conteÃºdo",
 
         "analise":
             "Analisar e explicar o assunto com profundidade",
 
         "conversa":
-            "Manter uma conversa útil e natural",
+            "Manter uma conversa Ãºtil e natural",
     }
 
     return mapa.get(
         intencao,
-        "Entender e responder à solicitação do usuário"
+        "Entender e responder Ã  solicitação do usuário"
     )
 
 
@@ -528,7 +610,9 @@ def definir_objetivo(
 # API PRINCIPAL
 # ============================================================
 
-def compreender(texto: str) -> Tuple[str, str]:
+def compreender(
+    texto: str
+) -> Tuple[str, str]:
 
     intencao = classificar_intencao(texto)
 
@@ -538,3 +622,4 @@ def compreender(texto: str) -> Tuple[str, str]:
     )
 
     return intencao, objetivo
+

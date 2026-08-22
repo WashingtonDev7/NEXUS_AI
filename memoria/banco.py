@@ -132,3 +132,29 @@ def buscar_por_palavras(texto: str, limit: int = 5):
 
 criar_banco()
 print("Memória da NEXUS_AI pronta!")
+
+
+def buscar_todos_conhecimentos():
+    """
+    Retorna todos os conhecimentos semânticos armazenados.
+    """
+    conexao = _conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        SELECT
+            entidade,
+            relacao,
+            valor,
+            contexto,
+            origem,
+            embedding
+        FROM conhecimento
+        ORDER BY id ASC
+    """)
+
+    resultados = cursor.fetchall()
+
+    conexao.close()
+
+    return resultados

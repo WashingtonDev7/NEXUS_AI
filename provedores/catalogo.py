@@ -1,15 +1,49 @@
-from provedores.ollama import ProvedorOllama
+﻿from provedores.base import ProvedorIA
 
 
 class CatalogoProvedores:
 
     def __init__(self):
 
-        self.provedores = {
-            "ollama": ProvedorOllama()
-        }
+        self.provedores = {}
 
-        # Gemini é opcional.
+        # DeepHat — modelo local via llama.cpp/Vulkan
+        try:
+            from provedores.deephat import ProvedorDeepHat
+
+            deephat = ProvedorDeepHat()
+
+            if deephat.disponivel():
+                self.provedores["deephat"] = deephat
+                print("NEXUS_AI: DeepHat disponível.")
+            else:
+                print("NEXUS_AI: DeepHat indisponível.")
+
+        except Exception as erro:
+            print(
+                "NEXUS_AI: DeepHat não carregado "
+                f"(opcional): {erro}"
+            )
+
+        # NEXUS_NANO local
+        try:
+            from provedores.nano import ProvedorNano
+
+            nano = ProvedorNano()
+
+            if nano.disponivel():
+                self.provedores["nano"] = nano
+                print("NEXUS_AI: NEXUS_NANO disponível.")
+            else:
+                print("NEXUS_AI: NEXUS_NANO indisponível.")
+
+        except Exception as erro:
+            print(
+                "NEXUS_AI: NEXUS_NANO não carregada "
+                f"(opcional): {erro}"
+            )
+
+        # Gemini opcional
         try:
             from provedores.gemini import ProvedorGemini
 
@@ -19,7 +53,7 @@ class CatalogoProvedores:
                 self.provedores["gemini"] = gemini
                 print("NEXUS_AI: Gemini disponível.")
             else:
-                print("NEXUS_AI: Gemini indisponível. Usando Ollama.")
+                print("NEXUS_AI: Gemini indisponível.")
 
         except Exception as erro:
             print(
@@ -29,13 +63,23 @@ class CatalogoProvedores:
 
         self.capacidades = {
 
-            "ollama": {
+            "deephat": {
                 "local": True,
                 "gratuito": True,
                 "pesquisa": False,
                 "programacao": True,
                 "resumo": True,
                 "analise": True,
+                "geral": True
+            },
+
+            "nano": {
+                "local": True,
+                "gratuito": True,
+                "pesquisa": False,
+                "programacao": False,
+                "resumo": True,
+                "analise": False,
                 "geral": True
             },
 

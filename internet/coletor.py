@@ -1,85 +1,152 @@
 """
-Coletor de conteúdo de páginas web da NEXUS.
+Coletor de conteúdo da NEXUS_AI.
+
+Usa Trafilatura para extrair somente o conteúdo principal
+das páginas encontradas pelo mecanismo de busca.
 """
 
-import requests
-from bs4 import BeautifulSoup
+import json
+
+import trafilatura
+from trafilatura.settings import use_config
 
 
-def coletar(url: str) -> str:
+# ============================================================
+# CONFIGURAÇÃO
+# ============================================================
+
+config = use_config()
+
+config.set(
+    "DEFAULT",
+    "EXTRACTION_TIMEOUT",
+    "0",
+)
+
+config.set(
+    "DEFAULT",
+    "MIN_EXTRACTED_SIZE",
+    "150",
+)
+
+
+# ============================================================
+# COLETAR CONTEÚDO
+# ============================================================
+
+def coletar(
+    url: str,
+    formato: str = "txt",
+) -> str | None:
+    """
+    Baixa uma página e retorna seu conteúdo principal limpo.
+
+    formatos:
+        txt
+        markdown
+        json
+    """
+
     try:
-        resposta = requests.get(
+        print(
+            f"NEXUS coletor: {url}"
+        )
+
+        downloaded = trafilatura.fetch_url(
             url,
-            timeout=12,
-            headers={
-                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NEXUS_AI/2.0"
-            },
-            allow_redirects=True
-        )
-        resposta.raise_for_status()
-
-        # Tenta detectar encoding
-        if resposta.encoding is None or resposta.encoding.lower() == "iso-8859-1":
-            resposta.encoding = resposta.apparent_encoding or "utf-8"
-
-        pagina = BeautifulSoup(resposta.text, "html.parser")
-
-        # Remove elementos inúteis
-        for tag in pagina([
-            "script", "style", "noscript", "svg", "nav",
-            "footer", "header", "aside", "form", "iframe",
-            "button", "input"
-        ]):
-            tag.decompose()
-
-        # Remove por classes/ids comuns de lixo
-        palavras_lixo = [
-            "advert", "ads", "publicidade", "banner", "newsletter",
-            "assinatura", "subscribe", "cookie", "menu", "sidebar",
-            "footer", "header", "nav", "popup", "modal", "share"
-        ]
-        for el in pagina.find_all(True):
-            classes = " ".join(el.get("class", [])).lower()
-            id_ = (el.get("id") or "").lower()
-            if any(p in classes or p in id_ for p in palavras_lixo):
-                el.decompose()
-
-        # Prioriza conteúdo principal
-        principal = (
-            pagina.find("article")
-            or pagina.find("main")
-            or pagina.find(attrs={"role": "main"})
+            no_ssl=True,
+            config=config,
         )
 
-        if principal:
-            texto = principal.get_text(separator=" ", strip=True)
-            titulo = principal.find("h1")
-        else:
-            texto = pagina.get_text(separator=" ", strip=True)
-            titulo = pagina.find("h1")
+        if not downloaded:
+            print(
+                "  → Trafilatura não conseguiu baixar a página."
+            )
+            return None
 
-        if titulo:
-            titulo_txt = titulo.get_text(" ", strip=True)
-            if titulo_txt and titulo_txt not in texto:
-                texto = titulo_txt + " " + texto
+        resultado = trafilatura.extract(
+            downloaded,
+            url=url,
+            output_format=formato,
+            include_comments=False,
+            include_tables=True,
+            include_images=False,
+            include_links=False,
+            favor_precision=True,
+            with_metadata=False,
+            config=config,
+        )
 
-        # Limpa espaços
-        texto = " ".join(texto.split())
+        if not resultado:
+            print(
+                "  → Nenhum conteúdo principal encontrado."
+            )
+            return None
 
-        if len(texto) < 200:
-            return ""
+        resultado = resultado.strip()
 
-        # Filtra páginas de erro
-        erros = [
-            "access denied", "403 forbidden", "404 not found",
-            "enable javascript", "captcha", "verify you are human",
-            "page not found", "error occurred", "just a moment"
-        ]
-        if any(e in texto.lower() for e in erros):
-            return ""
+        if len(resultado) < 150:
+            print(
+                f"  → Conteúdo muito pequeno: {len(resultado)} caracteres."
+            )
+            return None
 
-        # Limita tamanho
-        return texto[:8000]
+        print(
+            f"  → Conteúdo extraído: {len(resultado)} caracteres."
+        )
 
-    except Exception:
-        return ""
+        return resultado
+
+    except Exception as erro:
+        print(
+            f"  → NEXUS coletor erro: {erro}"
+        )
+        return None
+
+
+# ============================================================
+# COLETAR COM METADADOS
+# ============================================================
+
+def coletar_com_meta(
+    url: str,
+) -> dict | None:
+    """
+    Extrai conteúdo junto com metadados da página.
+    """
+
+    try:
+        downloaded = trafilatura.fetch_url(
+            url,
+            no_ssl=True,
+            config=config,
+        )
+
+        if not downloaded:
+            return None
+
+        data = trafilatura.extract(
+            downloaded,
+            url=url,
+            output_format="json",
+            include_comments=False,
+            include_tables=True,
+            include_images=False,
+            include_links=False,
+            favor_precision=True,
+            with_metadata=True,
+            config=config,
+        )
+
+        if not data:
+            return None
+
+        resultado = json.loads(data)
+
+        return resultado
+
+    except Exception as erro:
+        print(
+            f"  → Erro ao coletar metadados: {erro}"
+        )
+        return None

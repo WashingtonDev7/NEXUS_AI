@@ -936,6 +936,51 @@ RESPOSTA:
         estado: EstadoPensamento
     ) -> EstadoPensamento:
 
+        # ============================================================
+        # PRIORIDADE 1: IDENTIDADE FIXA (ANTES da memória semântica)
+        # ============================================================
+        
+        pergunta = estado.pergunta.lower().strip()
+        
+        # Verifica se é pergunta sobre identidade da NEXUS
+        frases_identidade = [
+            "quem é você", "quem e voce", "quem é voce",
+            "qual é o seu nome", "qual e o seu nome", "qual seu nome",
+            "quem criou a nexus", "quem criou a nexus_ai", "quem criou você", "quem criou voce",
+            "quem é o criador", "quem e o criador",
+            "qual é seu criador", "qual e seu criador",
+            "quem desenvolveu a nexus", "quem desenvolveu a nexus_ai",
+            "quem fez a nexus", "quem fez a nexus_ai",
+            "quem é o dono da nexus", "quem e o dono da nexus",
+            "qual sua versão", "qual sua versao", "qual é a sua versão", "qual e a sua versao"
+        ]
+        
+        if any(frase in pergunta for frase in frases_identidade):
+            from cerebro.identidade import NOME, VERSAO, CRIADOR
+            
+            if "criou" in pergunta or "criador" in pergunta or "desenvolveu" in pergunta or "fez" in pergunta:
+                resposta = f"A NEXUS_AI foi criada por {CRIADOR}."
+            elif "versão" in pergunta or "versao" in pergunta:
+                resposta = f"Minha versão atual é {VERSAO}."
+            elif "dono" in pergunta:
+                resposta = f"O criador e proprietário da NEXUS_AI é {CRIADOR}."
+            else:
+                resposta = f"Eu sou a {NOME}, versão {VERSAO}, criada por {CRIADOR}."
+            
+            estado.resposta = resposta
+            estado.confianca = 95.0
+            estado.adicionar_info(
+                f"Identidade oficial: {resposta}",
+                origem="identidade_fixa"
+            )
+            
+            print(f"  → Respondendo com identidade oficial: {resposta[:50]}...")
+            return estado
+
+        # ============================================================
+        # RESTANTE DO CÓDIGO ORIGINAL (memória semântica, etc.)
+        # ============================================================
+
         # ----------------------------------------------------------
         # MEMÓRIA SEMÂNTICA
         # ----------------------------------------------------------

@@ -1,3 +1,4 @@
+
 """
 Executor da NEXUS_AI.
 
@@ -11,7 +12,7 @@ Pensamento → Decisor → Executor → Memória/Pesquisa/IA/Mídia
 from cerebro.estado import EstadoPensamento
 from cerebro.analisador import AnalisadorNexus
 
-from provedores.deephat import ProvedorDeepHat  # ← NOVO
+from provedores.deephat import ProvedorDeepHat
 from provedores.roteador import RoteadorIA
 
 from memoria.memoria import (
@@ -32,74 +33,37 @@ class ExecutorNexus:
 
     def __init__(self):
         self.roteador = RoteadorIA()
-        self.provedor = ProvedorDeepHat()  # ← DeepHat via HTTP
+        self.provedor = ProvedorDeepHat()
         self.analisador = AnalisadorNexus()
 
-    # ==============================================================
+    # ==========================================================
     # EXECUÇÃO PRINCIPAL
-    # ==============================================================
+    # ==========================================================
 
-    def executar(
-        self,
-        estado: EstadoPensamento
-    ) -> EstadoPensamento:
+    def executar(self, estado: EstadoPensamento) -> EstadoPensamento:
 
         intencao = estado.intencao or "conversa"
-
-        # ----------------------------------------------------------
-        # A DECISÃO DO DECISOR TEM PRIORIDADE
-        # ----------------------------------------------------------
 
         decisao = getattr(estado, "decisao", None)
 
         if decisao:
 
-            origem = getattr(
-                decisao,
-                "origem",
-                ""
-            )
-
+            origem = getattr(decisao, "origem", "")
             origem = str(origem).lower().strip()
 
             print(
                 f"  → Executor recebeu decisão: {origem}"
             )
 
-            # ------------------------------------------------------
-            # MEMÓRIA
-            # ------------------------------------------------------
-
-            if origem in [
-                "memoria",
-                "memória",
-                "memory"
-            ]:
+            if origem in ["memoria", "memória", "memory"]:
 
                 if intencao == "memoria_guardar":
                     return self._executar_guardar(estado)
 
-                return self._executar_buscar_memoria(
-                    estado
-                )
+                return self._executar_buscar_memoria(estado)
 
-            # ------------------------------------------------------
-            # PESQUISA
-            # ------------------------------------------------------
-
-            if origem in [
-                "pesquisa",
-                "internet",
-                "web"
-            ]:
-
-                return self._executar_pesquisa(
-                    estado
-                )
-
-            # ------------------------------------------------------
-            # CONVERSA / IA
-            # ------------------------------------------------------
+            if origem in ["pesquisa", "internet", "web"]:
+                return self._executar_pesquisa(estado)
 
             if origem in [
                 "conversa",
@@ -107,35 +71,13 @@ class ExecutorNexus:
                 "ia",
                 "llm"
             ]:
-
-                return self._executar_conhecimento(
-                    estado
-                )
-
-            # ------------------------------------------------------
-            # VÍDEO
-            # ------------------------------------------------------
+                return self._executar_conhecimento(estado)
 
             if origem == "video":
-
-                return self._executar_video(
-                    estado
-                )
-
-            # ------------------------------------------------------
-            # IMAGEM
-            # ------------------------------------------------------
+                return self._executar_video(estado)
 
             if origem == "imagem":
-
-                return self._executar_imagem(
-                    estado
-                )
-
-        # ----------------------------------------------------------
-        # FALLBACK:
-        # SE NÃO HOUVER DECISÃO, USA A INTENÇÃO
-        # ----------------------------------------------------------
+                return self._executar_imagem(estado)
 
         print(
             f"  → Executor usando intenção: {intencao}"
@@ -158,21 +100,14 @@ class ExecutorNexus:
 
         return self._executar_conhecimento(estado)
 
-    # ==============================================================
+    # ==========================================================
     # MEMÓRIA — GUARDAR
-    # ==============================================================
+    # ==========================================================
 
-    def _executar_guardar(
-        self,
-        estado: EstadoPensamento
-    ) -> EstadoPensamento:
+    def _executar_guardar(self, estado: EstadoPensamento) -> EstadoPensamento:
 
         pergunta = estado.pergunta.strip()
         texto = pergunta.lower()
-
-        # ----------------------------------------------------------
-        # IDENTIDADE DO USUÁRIO
-        # ----------------------------------------------------------
 
         marcadores_nome = [
             "meu nome é",
@@ -185,16 +120,11 @@ class ExecutorNexus:
 
             if marcador in texto:
 
-                partes = pergunta.split(
-                    marcador,
-                    1
-                )
+                partes = texto.split(marcador, 1)
 
                 if len(partes) == 2:
 
-                    nome = partes[1].strip(
-                        " .!?"
-                    )
+                    nome = partes[1].strip(" .!?")
 
                     if nome:
 
@@ -217,10 +147,6 @@ class ExecutorNexus:
 
                         return estado
 
-        # ----------------------------------------------------------
-        # MEMÓRIA GENÉRICA
-        # ----------------------------------------------------------
-
         palavras_memoria = [
             "guarde",
             "guarda",
@@ -231,10 +157,7 @@ class ExecutorNexus:
             "lembre"
         ]
 
-        if any(
-            palavra in texto
-            for palavra in palavras_memoria
-        ):
+        if any(palavra in texto for palavra in palavras_memoria):
 
             conteudo = pergunta
 
@@ -259,9 +182,7 @@ class ExecutorNexus:
 
                     break
 
-            chave = (
-                f"Nota: {conteudo[:60]}"
-            )
+            chave = f"Nota: {conteudo[:60]}"
 
             guardar_informacao(
                 chave,
@@ -286,24 +207,16 @@ class ExecutorNexus:
 
         return estado
 
-    # ==============================================================
+    # ==========================================================
     # MEMÓRIA — BUSCAR
-    # ==============================================================
+    # ==========================================================
 
     def _executar_buscar_memoria(
         self,
         estado: EstadoPensamento
     ) -> EstadoPensamento:
 
-        pergunta = (
-            estado.pergunta
-            .strip()
-            .lower()
-        )
-
-        # ----------------------------------------------------------
-        # IDENTIDADE
-        # ----------------------------------------------------------
+        pergunta = estado.pergunta.strip().lower()
 
         perguntas_identidade = [
             "quem sou eu",
@@ -316,12 +229,10 @@ class ExecutorNexus:
             "meu nome"
         ]
 
-        eh_identidade = any(
+        if any(
             frase in pergunta
             for frase in perguntas_identidade
-        )
-
-        if eh_identidade:
+        ):
 
             resultado = buscar_memoria(
                 "Qual meu nome?"
@@ -356,10 +267,6 @@ class ExecutorNexus:
 
             return estado
 
-        # ----------------------------------------------------------
-        # BUSCA NORMAL
-        # ----------------------------------------------------------
-
         resultado = buscar_aproximado(
             estado.pergunta
         )
@@ -389,9 +296,9 @@ class ExecutorNexus:
 
         return estado
 
-    # ==============================================================
-    # PESQUISA NA INTERNET
-    # ==============================================================
+    # ==========================================================
+    # PESQUISA
+    # ==========================================================
 
     def _executar_pesquisa(
         self,
@@ -404,8 +311,7 @@ class ExecutorNexus:
         )
 
         print(
-            f"NEXUS pesquisando: "
-            f"{estado.pergunta}"
+            f"NEXUS pesquisando: {estado.pergunta}"
         )
 
         try:
@@ -427,61 +333,30 @@ class ExecutorNexus:
 
             links = []
 
-        # ----------------------------------------------------------
-        # SEM RESULTADOS
-        # ----------------------------------------------------------
-
         if not links:
 
             print(
                 "  → Nenhuma fonte encontrada."
             )
 
-            estado.adicionar_info(
-                "Nenhum link encontrado.",
-                origem="executor"
-            )
-
-            print(
-                "  → Voltando para conhecimento interno..."
-            )
-
             return self._executar_conhecimento(
                 estado
             )
 
-        # ----------------------------------------------------------
-        # COLETA DAS FONTES
-        # ----------------------------------------------------------
-
         fontes_conteudo = []
 
-        limite_fontes = min(
-            len(links),
-            4
-        )
-
-        for i, link in enumerate(
-            links[:4],
-            1
-        ):
+        for i, link in enumerate(links[:4], 1):
 
             print(
-                f"  → Lendo fonte "
-                f"{i}/{limite_fontes}: "
+                f"  → Lendo fonte {i}/{min(len(links), 4)}: "
                 f"{link[:100]}..."
             )
 
             try:
 
-                conteudo = coletar(
-                    link
-                )
+                conteudo = coletar(link)
 
-                if (
-                    conteudo
-                    and len(conteudo) > 150
-                ):
+                if conteudo and len(conteudo) > 150:
 
                     fontes_conteudo.append(
                         conteudo
@@ -494,15 +369,8 @@ class ExecutorNexus:
             except Exception as erro:
 
                 print(
-                    f"  → Falha ao ler fonte: "
-                    f"{erro}"
+                    f"  → Falha ao ler fonte: {erro}"
                 )
-
-                continue
-
-        # ----------------------------------------------------------
-        # NENHUMA FONTE ÚTIL
-        # ----------------------------------------------------------
 
         if not fontes_conteudo:
 
@@ -510,24 +378,9 @@ class ExecutorNexus:
                 "  → Nenhuma fonte pôde ser analisada."
             )
 
-            estado.adicionar_info(
-                "Não consegui extrair conteúdo útil "
-                "das páginas.",
-                origem="executor"
-            )
-
             return self._executar_conhecimento(
                 estado
             )
-
-        print(
-            f"  → Encontradas "
-            f"{len(fontes_conteudo)} fontes úteis."
-        )
-
-        # ----------------------------------------------------------
-        # PREPARAÇÃO DAS FONTES
-        # ----------------------------------------------------------
 
         conteudos = []
         total_chars = 0
@@ -544,18 +397,12 @@ class ExecutorNexus:
                 pedaco
             )
 
-            total_chars += len(
-                pedaco
-            )
+            total_chars += len(pedaco)
 
         texto_fontes = (
             "\n\n--- FONTE ---\n\n"
             .join(conteudos)
         )
-
-        # ----------------------------------------------------------
-        # PROMPT DE ANÁLISE
-        # ----------------------------------------------------------
 
         prompt = f"""
 Você é o cérebro de análise da NEXUS_AI.
@@ -587,10 +434,6 @@ FONTES:
 RESPOSTA:
 """
 
-        # ----------------------------------------------------------
-        # ROTEADOR DE IA
-        # ----------------------------------------------------------
-
         provedor = self.roteador.escolher(
             estado.pergunta
         )
@@ -610,9 +453,9 @@ RESPOSTA:
 
                 if (
                     resposta
-                    and not resposta
-                    .lower()
-                    .startswith("erro no")
+                    and not resposta.lower().startswith(
+                        "erro no"
+                    )
                 ):
 
                     estado.adicionar_info(
@@ -623,36 +466,16 @@ RESPOSTA:
                     estado.resposta = resposta
                     estado.confianca += 25
 
-                    print(
-                        f"  → Análise concluída "
-                        f"com {provedor.nome}."
-                    )
-
                     return estado
-
-                print(
-                    f"  → {provedor.nome} falhou. "
-                    "Ativando fallback..."
-                )
 
             except Exception as erro:
 
                 print(
-                    f"  → Erro no "
-                    f"{provedor.nome}: {erro}"
+                    f"  → Erro no {provedor.nome}: {erro}"
                 )
-
-                print(
-                    "  → Ativando fallback DeepHat..."
-                )
-
-        # ----------------------------------------------------------
-        # FALLBACK DEEPHAT
-        # ----------------------------------------------------------
 
         print(
-            "  → Analisando fontes com "
-            "DeepHat (fallback)..."
+            "  → Analisando fontes com DeepHat..."
         )
 
         try:
@@ -674,31 +497,24 @@ RESPOSTA:
                 estado.resposta = resposta
                 estado.confianca += 20
 
-                print(
-                    "  → Análise concluída "
-                    "com DeepHat."
-                )
-
             else:
 
                 estado.resposta = (
                     "Não consegui analisar "
-                    "as fontes com os modelos "
-                    "disponíveis."
+                    "as fontes."
                 )
 
         except Exception as erro:
 
             estado.resposta = (
-                f"Erro ao analisar as fontes: "
-                f"{erro}"
+                f"Erro ao analisar as fontes: {erro}"
             )
 
         return estado
 
-    # ==============================================================
+    # ==========================================================
     # VÍDEO
-    # ==============================================================
+    # ==========================================================
 
     def _executar_video(
         self,
@@ -710,7 +526,7 @@ RESPOSTA:
         )
 
         print(
-            "  → NEXUS → Media Gateway → Video Router"
+            "  → NEXUS → Media Gateway → vídeo"
         )
 
         try:
@@ -762,13 +578,6 @@ RESPOSTA:
                     f"Motivo: {erro}"
                 )
 
-                estado.adicionar_info(
-                    erro,
-                    origem="video"
-                )
-
-                estado.confianca += 5
-
         except Exception as erro:
 
             estado.resposta = (
@@ -777,9 +586,9 @@ RESPOSTA:
 
         return estado
 
-    # ==============================================================
+    # ==========================================================
     # IMAGEM
-    # ==============================================================
+    # ==========================================================
 
     def _executar_imagem(
         self,
@@ -791,8 +600,7 @@ RESPOSTA:
         )
 
         print(
-            "  → NEXUS → Media Gateway → "
-            "provedor de imagem"
+            "  → NEXUS → Media Gateway → imagem"
         )
 
         prompt = estado.pergunta
@@ -843,21 +651,18 @@ RESPOSTA:
                 (
                     any(
                         palavra in texto_lower
-                        for palavra
-                        in referencias_pessoais
+                        for palavra in referencias_pessoais
                     )
                     and
                     any(
                         palavra in texto_lower
-                        for palavra
-                        in palavras_visuais
+                        for palavra in palavras_visuais
                     )
                 )
                 or
                 any(
                     acao in texto_lower
-                    for acao
-                    in acoes_transformacao
+                    for acao in acoes_transformacao
                 )
             )
 
@@ -896,7 +701,7 @@ RESPOSTA:
                 estado.adicionar_info(
                     (
                         "Imagem gerada pelo provedor "
-                        f"{resultado.get('provedor')}. "
+                        f"{resultado.get('provedor', 'desconhecido')}. "
                         f"Arquivo: {arquivo}"
                     ),
                     origem="imagem"
@@ -917,8 +722,6 @@ RESPOSTA:
                     f"Motivo: {erro}"
                 )
 
-                estado.confianca += 5
-
         except Exception as erro:
 
             estado.resposta = (
@@ -927,63 +730,102 @@ RESPOSTA:
 
         return estado
 
-    # ==============================================================
+    # ==========================================================
     # CONHECIMENTO / CONVERSA
-    # ==============================================================
+    # ==========================================================
 
     def _executar_conhecimento(
         self,
         estado: EstadoPensamento
     ) -> EstadoPensamento:
 
-        # ============================================================
-        # PRIORIDADE 1: IDENTIDADE FIXA (ANTES da memória semântica)
-        # ============================================================
-        
         pergunta = estado.pergunta.lower().strip()
-        
-        # Verifica se é pergunta sobre identidade da NEXUS
+
         frases_identidade = [
-            "quem é você", "quem e voce", "quem é voce",
-            "qual é o seu nome", "qual e o seu nome", "qual seu nome",
-            "quem criou a nexus", "quem criou a nexus_ai", "quem criou você", "quem criou voce",
-            "quem é o criador", "quem e o criador",
-            "qual é seu criador", "qual e seu criador",
-            "quem desenvolveu a nexus", "quem desenvolveu a nexus_ai",
-            "quem fez a nexus", "quem fez a nexus_ai",
-            "quem é o dono da nexus", "quem e o dono da nexus",
-            "qual sua versão", "qual sua versao", "qual é a sua versão", "qual e a sua versao"
+            "quem é você",
+            "quem e voce",
+            "quem é voce",
+            "qual é o seu nome",
+            "qual e o seu nome",
+            "qual seu nome",
+            "quem criou a nexus",
+            "quem criou a nexus_ai",
+            "quem criou você",
+            "quem criou voce",
+            "quem é o criador",
+            "quem e o criador",
+            "qual é seu criador",
+            "qual e seu criador",
+            "quem desenvolveu a nexus",
+            "quem desenvolveu a nexus_ai",
+            "quem fez a nexus",
+            "quem fez a nexus_ai",
+            "quem é o dono da nexus",
+            "quem e o dono da nexus",
+            "qual sua versão",
+            "qual sua versao",
+            "qual é a sua versão",
+            "qual e a sua versao"
         ]
-        
-        if any(frase in pergunta for frase in frases_identidade):
-            from cerebro.identidade import NOME, VERSAO, CRIADOR
-            
-            if "criou" in pergunta or "criador" in pergunta or "desenvolveu" in pergunta or "fez" in pergunta:
-                resposta = f"A NEXUS_AI foi criada por {CRIADOR}."
-            elif "versão" in pergunta or "versao" in pergunta:
-                resposta = f"Minha versão atual é {VERSAO}."
+
+        if any(
+            frase in pergunta
+            for frase in frases_identidade
+        ):
+
+            from cerebro.identidade import (
+                NOME,
+                VERSAO,
+                CRIADOR
+            )
+
+            if (
+                "criou" in pergunta
+                or "criador" in pergunta
+                or "desenvolveu" in pergunta
+                or "fez" in pergunta
+            ):
+
+                resposta = (
+                    f"A NEXUS_AI foi criada por {CRIADOR}."
+                )
+
+            elif (
+                "versão" in pergunta
+                or "versao" in pergunta
+            ):
+
+                resposta = (
+                    f"Minha versão atual é {VERSAO}."
+                )
+
             elif "dono" in pergunta:
-                resposta = f"O criador e proprietário da NEXUS_AI é {CRIADOR}."
+
+                resposta = (
+                    f"O criador e proprietário "
+                    f"da NEXUS_AI é {CRIADOR}."
+                )
+
             else:
-                resposta = f"Eu sou a {NOME}, versão {VERSAO}, criada por {CRIADOR}."
-            
+
+                resposta = (
+                    f"Eu sou a {NOME}, versão "
+                    f"{VERSAO}, criada por {CRIADOR}."
+                )
+
             estado.resposta = resposta
             estado.confianca = 95.0
+
             estado.adicionar_info(
                 f"Identidade oficial: {resposta}",
                 origem="identidade_fixa"
             )
-            
-            print(f"  → Respondendo com identidade oficial: {resposta[:50]}...")
+
+            print(
+                "  → Respondendo com identidade oficial."
+            )
+
             return estado
-
-        # ============================================================
-        # RESTANTE DO CÓDIGO ORIGINAL (memória semântica, etc.)
-        # ============================================================
-
-        # ----------------------------------------------------------
-        # MEMÓRIA SEMÂNTICA
-        # ----------------------------------------------------------
 
         conhecimentos = []
 
@@ -998,8 +840,7 @@ RESPOSTA:
 
                 print(
                     f"  → Memória semântica: "
-                    f"{len(conhecimentos)} "
-                    f"conhecimento(s) encontrado(s)."
+                    f"{len(conhecimentos)} conhecimento(s)."
                 )
 
                 for item in conhecimentos:
@@ -1014,9 +855,7 @@ RESPOSTA:
 
                     estado.adicionar_info(
                         (
-                            f"{entidade} "
-                            f"{relacao} "
-                            f"{valor} "
+                            f"{entidade} {relacao} {valor} "
                             f"(contexto: {contexto}, "
                             f"origem: {origem})"
                         ),
@@ -1026,13 +865,8 @@ RESPOSTA:
         except Exception as erro:
 
             print(
-                f"  → Memória semântica "
-                f"indisponível: {erro}"
+                f"  → Memória semântica indisponível: {erro}"
             )
-
-        # ----------------------------------------------------------
-        # MEMÓRIA TRADICIONAL
-        # ----------------------------------------------------------
 
         try:
 
@@ -1054,13 +888,8 @@ RESPOSTA:
         except Exception as erro:
 
             print(
-                f"  → Memória tradicional "
-                f"indisponível: {erro}"
+                f"  → Memória tradicional indisponível: {erro}"
             )
-
-        # ----------------------------------------------------------
-        # CONTEXTO DA MEMÓRIA
-        # ----------------------------------------------------------
 
         contexto_memoria = ""
 
@@ -1079,20 +908,11 @@ RESPOSTA:
                 ) = item
 
                 linhas.append(
-                    f"- {entidade} "
-                    f"{relacao} "
-                    f"{valor} "
-                    f"(contexto: {contexto}; "
-                    f"origem: {origem})"
+                    f"- {entidade} {relacao} {valor} "
+                    f"(contexto: {contexto}; origem: {origem})"
                 )
 
-            contexto_memoria = (
-                "\n".join(linhas)
-            )
-
-        # ----------------------------------------------------------
-        # PROMPT
-        # ----------------------------------------------------------
+            contexto_memoria = "\n".join(linhas)
 
         prompt = f"""
 Você é a NEXUS_AI.
@@ -1128,10 +948,6 @@ PERGUNTA DO USUÁRIO:
 RESPOSTA:
 """
 
-        # ----------------------------------------------------------
-        # ROTEADOR
-        # ----------------------------------------------------------
-
         provedor = self.roteador.escolher(
             estado.pergunta
         )
@@ -1151,9 +967,7 @@ RESPOSTA:
 
                 if (
                     resposta
-                    and not resposta.startswith(
-                        "Erro no "
-                    )
+                    and not resposta.startswith("Erro no ")
                 ):
 
                     estado.adicionar_info(
@@ -1166,28 +980,14 @@ RESPOSTA:
 
                     return estado
 
-                print(
-                    f"  → {provedor.nome} falhou. "
-                    "Ativando fallback..."
-                )
-
             except Exception as erro:
 
                 print(
-                    f"  → Erro no "
-                    f"{provedor.nome}: {erro}"
+                    f"  → Erro no {provedor.nome}: {erro}"
                 )
-
-                print(
-                    "  → Ativando fallback..."
-                )
-
-        # ----------------------------------------------------------
-        # DEEPHAT (via HTTP)
-        # ----------------------------------------------------------
 
         print(
-            "  → Consultando DeepHat (local)..."
+            "  → Consultando DeepHat..."
         )
 
         try:
@@ -1214,16 +1014,13 @@ RESPOSTA:
 
                 estado.resposta = (
                     "No momento não consegui "
-                    "gerar uma resposta. "
-                    "Verifique se o servidor DeepHat "
-                    "está rodando (porta 8080)."
+                    "gerar uma resposta."
                 )
 
         except Exception as erro:
 
             estado.resposta = (
-                f"Erro ao consultar o DeepHat: "
-                f"{erro}"
+                f"Erro ao consultar o DeepHat: {erro}"
             )
 
         return estado

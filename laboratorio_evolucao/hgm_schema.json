@@ -1,0 +1,46 @@
+﻿{
+  "type": "object",
+  "properties": {
+    "objetivo": {
+      "type": "string"
+    },
+    "analise": {
+      "type": "string"
+    },
+    "aprendizado_utilizado": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": ["criar", "modificar"]
+          },
+          "arquivo": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          }
+        },
+        "required": ["tipo", "arquivo", "codigo"]
+      }
+    },
+    "explicacao": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "objetivo",
+    "analise",
+    "aprendizado_utilizado",
+    "acoes",
+    "explicacao"
+  ]
+}

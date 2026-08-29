@@ -20,3 +20,11 @@ geracoes/
 tts/
 voz_fernando/
 media/
+
+nexus_scan_20260828.txt
+nexus_scan_limpo_20260828.txt
+
+cerebro.backup.20260827_181010/
+*.bak
+*.backup*
+memoria/chroma_db/

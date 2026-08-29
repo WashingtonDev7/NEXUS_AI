@@ -1,193 +1,307 @@
-import os
-import urllib.request
-from pathlib import Path
+"""
+gerar_imagem.py
+================
+Gera a imagem BASE usando a API do Alibaba Cloud (DashScope / Wan 2.7).
 
-from dotenv import load_dotenv
-import dashscope
+A imagem gerada pode seguir para o NEXUS Realism Engine
+(texturização/refino) em uma etapa posterior.
 
-from dashscope.aigc.image_generation import ImageGeneration
-from dashscope.api_entities.dashscope_response import Message
+Requisitos:
+    pip install dashscope requests python-dotenv
 
-from documentario_anunnaki.realism.realism_engine import (
-    NEXUSRealismEngine
-)
+Configuração:
+    No PowerShell:
+        $env:DASHSCOPE_API_KEY = "sua_chave_aqui"
 
-# ============================================================
-# NEXUS_AI — GERADOR CINEMATOGRÁFICO
-# REALISM ENGINE v1
-# ============================================================
+    Ou use o arquivo .env na pasta do projeto.
 
-BASE = Path(".").resolve()
+Uso:
+    python gerar_imagem.py "descrição da imagem" saida.png
 
-load_dotenv(dotenv_path=BASE / ".env")
-
-API_KEY = os.getenv("DASHSCOPE_API_KEY")
-
-if not API_KEY:
-    raise SystemExit(
-        "ERRO: DASHSCOPE_API_KEY não carregada."
-    )
-
-dashscope.base_http_api_url = (
-    "https://dashscope-intl.aliyuncs.com/api/v1"
-)
-
-# ============================================================
-# DIRETÓRIO
-# ============================================================
-
-saida = (
-    BASE
-    / "documentario_anunnaki"
-    / "cenas"
-    / "capitulo_01"
-)
-
-saida.mkdir(parents=True, exist_ok=True)
-
-# ============================================================
-# REALISM ENGINE
-# ============================================================
-
-engine = NEXUSRealismEngine()
-
-cena = """
-Ancient Mesopotamian agricultural settlement near the Euphrates,
-approximately 2000 BCE.
-
-A single Mesopotamian farmer walks beside a narrow irrigation canal
-carrying a woven basket.
-
-The farmer is the main subject.
-
-He wears historically plausible ancient Mesopotamian clothing made
-from natural wool or linen.
-
-His clothing is worn and slightly dusty.
-
-His skin, hair, hands and face are completely natural and realistic.
-
-Behind him are modest mud-brick agricultural buildings.
-
-The buildings show irregular handmade bricks, erosion, cracks and
-natural weathering.
-
-Date palms and cultivated fields extend toward the Euphrates.
-
-A small wooden boat is visible far away on the river.
-
-The camera is positioned approximately 1.6 meters above the ground.
-
-The camera follows the farmer from a natural documentary perspective.
-
-The sun has just risen.
-
-Warm sunlight illuminates the farmer from the side.
-
-Long natural shadows extend across the ground.
-
-Fine dust particles are visible in the sunlight.
-
-The scene must look like authentic live-action footage from a
-historical documentary filmed in ancient Mesopotamia.
-
-The composition should feel observational and realistic rather than
-epic or fantastical.
+    Para wallpaper 4K 16:9:
+    python gerar_imagem.py "descrição da imagem" saida.png --size 4K
 """
 
-prompt = engine.build_prompt(cena)
-
-# ============================================================
-# GERAÇÃO
-# ============================================================
-
-print("=" * 60)
-print("NEXUS_AI — REALISM ENGINE v1")
-print("=" * 60)
-print()
-print("Modelo: wan2.7-image-pro")
-print("Resolução de produção: 3840x2160 (4K)")
-print()
-print("Gerando reconstrução histórica...")
-print()
-
-message = Message(
-    role="user",
-    content=[
-        {
-            "text": prompt
-        }
-    ]
-)
-
-response = ImageGeneration.call(
-    api_key=API_KEY,
-    model="wan2.7-image-pro",
-    messages=[message],
-    size="3840*2160",
-)
-
-print("Status:", response.status_code)
-
-if response.status_code != 200:
-    print()
-    print("=" * 60)
-    print("ERRO DA API")
-    print("=" * 60)
-    print(response)
-    raise SystemExit(1)
-
-print()
-print("Resposta recebida.")
+import os
+import sys
+import argparse
+import requests
+from pathlib import Path
 
 try:
-    content = response.output.choices[0].message.content
+    import dashscope
+    from dashscope import ImageSynthesis
+except ImportError:
+    print("ERRO: biblioteca 'dashscope' não encontrada.")
+    print(
+        "Instale com: pip install dashscope requests python-dotenv"
+    )
+    sys.exit(1)
 
-except Exception:
-    print("Erro ao acessar conteúdo da resposta.")
-    print(response)
-    raise SystemExit(1)
 
-imagem_url = None
+# ---------------------------------------------------------------------------
+# Configuração
+# ---------------------------------------------------------------------------
 
-for item in content:
+# Presets para o Wan 2.7 Image Pro.
+#
+# Para o nosso objetivo de wallpaper:
+# 4K = 4096 x 2304 (16:9)
+#
+# A API do Wan 2.7 Image Pro suporta até 4K em text-to-image.
+SIZE_PRESETS = {
+    "1K": "1024*1024",
+    "2K": "2048*1152",
+    "4K": "4096*2304",
 
-    if isinstance(item, dict) and item.get("type") == "image":
+    "1:1": "1024*1024",
+    "16:9": "4096*2304",
+    "9:16": "2304*4096",
+    "4:3": "4096*3072",
+    "3:4": "3072*4096",
+}
 
-        imagem_url = item.get("image")
+DEFAULT_MODEL = "wan2.7-image-pro"
 
-        break
 
-if not imagem_url:
+# ---------------------------------------------------------------------------
+# Ambiente
+# ---------------------------------------------------------------------------
 
-    print("A API respondeu, mas nenhuma imagem foi encontrada.")
+def carregar_env():
+    """
+    Carrega variáveis do arquivo .env local, se existir.
 
-    print(response)
+    Variáveis como DASHSCOPE_API_KEY não sobrescrevem
+    valores que já estejam definidos no ambiente.
+    """
 
-    raise SystemExit(1)
+    env_path = Path(__file__).parent / ".env"
 
-arquivo = (
-    saida
-    / "cena_001_realism_engine.png"
-)
+    if not env_path.exists():
+        return
 
-print("Imagem gerada!")
+    for linha in env_path.read_text(
+        encoding="utf-8"
+    ).splitlines():
 
-print("Baixando...")
+        linha = linha.strip()
 
-urllib.request.urlretrieve(
-    imagem_url,
-    arquivo
-)
+        if (
+            not linha
+            or linha.startswith("#")
+            or "=" not in linha
+        ):
+            continue
 
-print()
-print("=" * 60)
-print("CENA CONCLUÍDA")
-print("=" * 60)
-print("Arquivo:", arquivo)
-print(
-    "Tamanho:",
-    arquivo.stat().st_size,
-    "bytes"
-)
-print("=" * 60)
+        chave, valor = linha.split(
+            "=",
+            1,
+        )
+
+        os.environ.setdefault(
+            chave.strip(),
+            valor.strip().strip('"').strip("'"),
+        )
+
+
+# ---------------------------------------------------------------------------
+# Geração
+# ---------------------------------------------------------------------------
+
+def gerar_imagem(
+    prompt: str,
+    arquivo_saida: str,
+    size: str = "4K",
+    model: str = DEFAULT_MODEL,
+    negative_prompt: str = "",
+):
+    """
+    Chama a API DashScope/Wan 2.7 e salva a imagem em disco.
+    """
+
+    api_key = os.environ.get(
+        "DASHSCOPE_API_KEY"
+    )
+
+    if not api_key:
+        print(
+            "ERRO: variável DASHSCOPE_API_KEY "
+            "não definida."
+        )
+
+        print(
+            'Defina com: '
+            '$env:DASHSCOPE_API_KEY = "sua_chave"'
+        )
+
+        sys.exit(1)
+
+    dashscope.api_key = api_key
+
+    tamanho_real = SIZE_PRESETS.get(
+        size,
+        size,
+    )
+
+    print(
+        f"[1/3] Enviando prompt para "
+        f"{model}..."
+    )
+
+    print(
+        f"      Tamanho solicitado: "
+        f"{tamanho_real}"
+    )
+
+    print(
+        f"      Prompt: {prompt}"
+    )
+
+    # ------------------------------------------------------------------
+    # Observação:
+    #
+    # O Wan 2.7 Image Pro suporta prompt de texto.
+    # Não forçamos um prompt negativo aqui.
+    # Se você precisar de controle por negative prompt,
+    # o qwen-image-2.0-pro é uma alternativa da Alibaba
+    # indicada para esse caso.
+    # ------------------------------------------------------------------
+
+    resposta = ImageSynthesis.call(
+        model=model,
+        prompt=prompt,
+        n=1,
+        size=tamanho_real,
+    )
+
+    if resposta.status_code != 200:
+        print(
+            f"ERRO na API: "
+            f"{resposta.status_code} - "
+            f"{resposta.message}"
+        )
+        sys.exit(1)
+
+    resultados = resposta.output.results
+
+    if not resultados:
+        print(
+            "ERRO: a API não retornou nenhuma imagem."
+        )
+        sys.exit(1)
+
+    url_imagem = resultados[0].url
+
+    print(
+        "[2/3] Imagem gerada."
+    )
+
+    print(
+        f"      Baixando de: {url_imagem}"
+    )
+
+    download = requests.get(
+        url_imagem,
+        timeout=60,
+    )
+
+    download.raise_for_status()
+
+    caminho_saida = Path(
+        arquivo_saida
+    )
+
+    caminho_saida.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    caminho_saida.write_bytes(
+        download.content
+    )
+
+    print(
+        f"[3/3] Salvo em: "
+        f"{caminho_saida.resolve()}"
+    )
+
+    print(
+        "      Resolução solicitada: "
+        f"{tamanho_real}"
+    )
+
+    return str(
+        caminho_saida.resolve()
+    )
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description=(
+            "Gera imagem base via "
+            "Alibaba DashScope / Wan 2.7"
+        )
+    )
+
+    parser.add_argument(
+        "prompt",
+        help="Descrição da imagem a gerar",
+    )
+
+    parser.add_argument(
+        "saida",
+        help=(
+            "Caminho do arquivo de saída "
+            "(ex: base.png)"
+        ),
+    )
+
+    parser.add_argument(
+        "--size",
+        default="4K",
+        help=(
+            "Preset: 1K, 2K, 4K, 1:1, "
+            "16:9, 9:16, 4:3, 3:4 "
+            "(padrão: 4K)"
+        ),
+    )
+
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        help=(
+            "Modelo DashScope "
+            f"(padrão: {DEFAULT_MODEL})"
+        ),
+    )
+
+    parser.add_argument(
+        "--negative",
+        default="",
+        help=(
+            "Mantido por compatibilidade "
+            "com o pipeline."
+        ),
+    )
+
+    args = parser.parse_args()
+
+    carregar_env()
+
+    gerar_imagem(
+        args.prompt,
+        args.saida,
+        size=args.size,
+        model=args.model,
+        negative_prompt=args.negative,
+    )
+
+
+if __name__ == "__main__":
+    main()

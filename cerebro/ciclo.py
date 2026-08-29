@@ -10,6 +10,7 @@ from cerebro.avaliador import AvaliadorNexus
 from cerebro.resposta import GeradorResposta
 from cerebro.decisor import DecisorNexus
 from memoria.memoria import buscar_aproximado
+from evolucao.evo_mas import EvoMAS
 
 
 class CicloNexus:
@@ -20,6 +21,7 @@ class CicloNexus:
         self.avaliador = AvaliadorNexus()
         self.gerador = GeradorResposta()
         self.decisor = DecisorNexus()
+        self.evomas = EvoMAS()
 
     def processar(self, pergunta: str) -> str:
         print("\n=== CICLO DA NEXUS ===")
@@ -52,11 +54,23 @@ class CicloNexus:
         estado = self.planejador.criar_plano(estado)
         print(f"Plano    : {estado.plano}")
 
+        # 4.5. Orientação pelo histórico evolutivo
+        estado = self.evomas.orientar(estado)
+
+
         # 5. Execução
         estado = self.executor.executar(estado)
 
         # 6. Avaliação
         estado = self.avaliador.avaliar(estado)
+
+        # 6.5. Registro da experiência evolutiva
+        experiencia = self.evomas.registrar(estado)
+        print(
+            f"   EvoMAS: experiência registrada | "
+            f"score={experiencia.resultado_novo:.2%} | "
+            f"melhorou={experiencia.melhorou}"
+        )
 
         # 7. Resposta
         estado = self.gerador.gerar(estado)

@@ -1,0 +1,200 @@
+﻿"""
+EvoMAS v0.1 da NEXUS_AI.
+
+Primeira integração do mecanismo evolutivo:
+- observa o resultado das execuções;
+- compara com a melhor experiência anterior da mesma tarefa;
+- registra experiências na memória evolutiva;
+- disponibiliza experiências anteriores para orientar novas execuções.
+
+Nesta versão, o score evolutivo usa a confiança produzida pelo
+AvaliadorNexus como métrica operacional.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
+from .avaliador import AvaliadorEvolutivo
+from .experiencia import Experiencia
+from .memoria_evolutiva import MemoriaEvolutiva
+
+
+class EvoMAS:
+    """Núcleo evolutivo da NEXUS_AI v0.1."""
+
+    def __init__(
+        self,
+        caminho_memoria: str = "evolucao/memoria.json",
+    ):
+        self.memoria = MemoriaEvolutiva(caminho_memoria)
+
+    @staticmethod
+    def _normalizar_tarefa(tarefa: str) -> str:
+        return " ".join((tarefa or "").strip().lower().split())
+
+    @staticmethod
+    def _score_estado(estado) -> float:
+        """
+        Converte a confiança operacional da NEXUS em score [0, 1].
+        """
+        valor = float(getattr(estado, "confianca", 0.0))
+        return max(0.0, min(1.0, valor / 100.0))
+
+    @staticmethod
+    def _acao_estado(estado) -> str:
+        decisao = getattr(estado, "decisao", None)
+
+        origem = getattr(decisao, "origem", None)
+        motivo = getattr(decisao, "motivo", None)
+
+        plano = getattr(estado, "plano", None) or []
+
+        partes = []
+
+        if origem:
+            partes.append(f"origem={origem}")
+
+        if motivo:
+            partes.append(f"motivo={motivo}")
+
+        if plano:
+            partes.append(
+                "plano=" + " | ".join(str(item) for item in plano)
+            )
+
+        return "; ".join(partes) or "execução padrão"
+
+    def _melhor_experiencia(
+        self,
+        tarefa: str,
+    ) -> Optional[Experiencia]:
+        alvo = self._normalizar_tarefa(tarefa)
+
+        candidatas = [
+            experiencia
+            for experiencia in self.memoria.todas()
+            if self._normalizar_tarefa(experiencia.tarefa) == alvo
+        ]
+
+        if not candidatas:
+            return None
+
+        return max(
+            candidatas,
+            key=lambda experiencia: experiencia.resultado_novo,
+        )
+
+    def orientar(self, estado):
+        """
+        Recupera a melhor experiência anterior da mesma tarefa.
+
+        A informação é colocada no estado para que módulos posteriores
+        possam utilizá-la como contexto evolutivo.
+        """
+        anterior = self._melhor_experiencia(estado.pergunta)
+
+        if anterior is None:
+            estado.metadados["experiencia_evolutiva"] = ""
+            estado.adicionar_info(
+                "EvoMAS: nenhuma experiência anterior para esta tarefa.",
+                origem="evomas",
+            )
+            return estado
+
+        contexto = (
+            "Experiência evolutiva anterior encontrada: "
+            f"ação={anterior.acao}; "
+            f"resultado={anterior.resultado_novo:.2%}; "
+            f"aprendizado={anterior.aprendizado}"
+        )
+
+        estado.metadados["experiencia_evolutiva"] = contexto
+
+        estado.adicionar_info(
+            contexto,
+            origem="evomas",
+        )
+
+        return estado
+
+    def registrar(self, estado) -> Experiencia:
+        """
+        Avalia e persiste a execução atual como experiência.
+        """
+        resultado_novo = self._score_estado(estado)
+
+        anterior = self._melhor_experiencia(estado.pergunta)
+
+        if anterior is None:
+            resultado_anterior = resultado_novo
+            estado_anterior = "primeira execução observada"
+            melhorou = False
+            aprendizado = (
+                "Primeira experiência registrada; "
+                "servirá como referência para futuras tentativas."
+            )
+        else:
+            resultado_anterior = anterior.resultado_novo
+            estado_anterior = anterior.aprendizado
+
+            avaliacao = AvaliadorEvolutivo.avaliar(
+                resultado_anterior,
+                resultado_novo,
+            )
+
+            melhorou = avaliacao["melhorou"]
+
+            if avaliacao["status"] == "melhorou":
+                aprendizado = (
+                    "A execução atual superou a melhor experiência "
+                    "anterior para esta tarefa."
+                )
+            elif avaliacao["status"] == "piorou":
+                aprendizado = (
+                    "A execução atual ficou abaixo da melhor experiência "
+                    "anterior; preservar a estratégia anterior."
+                )
+            else:
+                aprendizado = (
+                    "A execução atual apresentou o mesmo resultado "
+                    "da melhor experiência anterior."
+                )
+
+        experiencia = Experiencia(
+            tarefa=estado.pergunta,
+            acao=self._acao_estado(estado),
+            estado_anterior=estado_anterior,
+            estado_novo=(
+                f"confiança={estado.confianca:.1f}%"
+            ),
+            resultado_anterior=resultado_anterior,
+            resultado_novo=resultado_novo,
+            melhorou=melhorou,
+            aprendizado=aprendizado,
+        )
+
+        self.memoria.adicionar(experiencia)
+        self.memoria.salvar()
+
+        estado.metadados["evomas_registrado"] = True
+        estado.metadados["evomas_resultado"] = resultado_novo
+        estado.metadados["evomas_melhorou"] = melhorou
+
+        estado.adicionar_info(
+            (
+                "EvoMAS: experiência registrada "
+                f"(score={resultado_novo:.2%}, "
+                f"melhorou={melhorou})."
+            ),
+            origem="evomas",
+        )
+
+        return experiencia
+
+    def contexto(self, quantidade: int = 5) -> str:
+        return self.memoria.contexto(quantidade)
+
+    def quantidade_experiencias(self) -> int:
+        return len(self.memoria)

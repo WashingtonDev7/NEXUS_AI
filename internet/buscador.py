@@ -1,237 +1,135 @@
-"""
-Buscador da NEXUS_AI.
+﻿"""
+Buscador principal da NEXUS_AI.
 
-Estratégia:
-1. SearXNG local como motor principal.
-2. Bing como fallback.
-3. Retorna uma lista de URLs.
+Prioridade:
+1. Tavily
+2. Bing
+
+SearXNG removido do fluxo principal.
 """
 
-import urllib.parse
+import os
+from typing import List
 
 import requests
-from bs4 import BeautifulSoup
 
 
-USER_AGENT = (
-    "NEXUS_AI/2.0 "
-    "(Mozilla/5.0 X11; Linux x86_64 "
-    "AppleWebKit/537.36 "
-    "Chrome/120.0.0.0 Safari/537.36)"
-)
-
-SEARXNG_URL = "http://localhost:8080/search"
+TAVILY_URL = "https://api.tavily.com/search"
 
 
-def _buscar_searxng(pergunta: str, max_results: int) -> list:
-    """Pesquisa no SearXNG local usando a API JSON."""
+def pesquisar_tavily(
+    query: str,
+    max_results: int = 5,
+) -> List[str]:
+    """Pesquisa na Tavily e retorna somente URLs vlidas."""
 
-    try:
-        resposta = requests.get(
-            SEARXNG_URL,
-            params={
-                "q": pergunta,
-                "format": "json",
-            },
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/json",
-            },
-            timeout=20,
-        )
+    api_key = os.getenv("TAVILY_API_KEY")
 
-        print(
-            f"  → SearXNG: HTTP {resposta.status_code}"
-        )
-
-        if resposta.status_code != 200:
-            return []
-
-        dados = resposta.json()
-
-        resultados = dados.get("results", [])
-
-        links = []
-
-        for resultado in resultados:
-            link = resultado.get("url")
-
-            if not link:
-                continue
-
-            if (
-                link.startswith("http")
-                and link not in links
-            ):
-                links.append(link)
-
-            if len(links) >= max_results:
-                break
-
-        return links
-
-    except requests.RequestException as erro:
-        print(
-            f"  → Erro SearXNG: {erro}"
-        )
+    if not api_key:
+        print("   Tavily: TAVILY_API_KEY não encontrada.")
         return []
 
-    except ValueError as erro:
-        print(
-            f"  → SearXNG retornou JSON inválido: {erro}"
+    try:
+        response = requests.post(
+            TAVILY_URL,
+            json={
+                "api_key": api_key,
+                "query": query,
+                "max_results": max_results,
+                "search_depth": "basic",
+                "include_answer": False,
+                "include_raw_content": False,
+                "include_images": False,
+            },
+            timeout=15,
         )
+
+        if response.status_code != 200:
+            print(
+                f"   Tavily: HTTP {response.status_code}"
+            )
+            return []
+
+        dados = response.json()
+
+        resultados = []
+
+        for item in dados.get("results", []):
+            url = item.get("url")
+
+            if url:
+                resultados.append(url)
+
+        return resultados[:max_results]
+
+    except requests.exceptions.Timeout:
+        print("   Tavily: timeout.")
+        return []
+
+    except requests.exceptions.RequestException as erro:
+        print(f"   Tavily erro de conexão: {erro}")
         return []
 
     except Exception as erro:
-        print(
-            f"  → Erro inesperado no SearXNG: {erro}"
-        )
-        return []
-
-
-def _buscar_bing(pergunta: str, max_results: int) -> list:
-    """Fallback usando Bing."""
-
-    consulta = urllib.parse.quote_plus(pergunta)
-
-    url = (
-        "https://www.bing.com/search"
-        f"?q={consulta}"
-    )
-
-    try:
-        resposta = requests.get(
-            url,
-            headers={"User-Agent": USER_AGENT},
-            timeout=12,
-        )
-
-        print(
-            f"  → Bing: HTTP {resposta.status_code}"
-        )
-
-        if resposta.status_code != 200:
-            return []
-
-        sopa = BeautifulSoup(
-            resposta.text,
-            "html.parser",
-        )
-
-        links = []
-
-        for resultado in sopa.select(
-            "li.b_algo h2 a"
-        ):
-            link = resultado.get("href")
-
-            if not link:
-                continue
-
-            if (
-                link.startswith("http")
-                and link not in links
-            ):
-                links.append(link)
-
-            if len(links) >= max_results:
-                break
-
-        return links
-
-    except Exception as erro:
-        print(
-            f"  → Erro Bing: {erro}"
-        )
+        print(f"   Tavily erro: {erro}")
         return []
 
 
 def pesquisar(
-    pergunta: str,
+    query: str,
     max_results: int = 5,
-) -> list:
+) -> List[str]:
     """
-    Pesquisa na internet.
+    Busca principal da NEXUS_AI.
 
-    SearXNG local é o motor principal.
-    Bing funciona como fallback.
+    Tavily  o mecanismo principal.
+    Bing permanece como fallback.
     """
 
-    print(
-        f"NEXUS pesquisando: {pergunta}"
-    )
+    print(f"NEXUS pesquisando: {query}")
 
-    # ==========================================
-    # 1. SEARXNG LOCAL
-    # ==========================================
+    # ==========================================================
+    # 1. TAVILY
+    # ==========================================================
 
-    print(
-        "  → Consultando SearXNG local..."
-    )
+    print("   Consultando Tavily...")
 
-    links = _buscar_searxng(
-        pergunta,
+    resultados = pesquisar_tavily(
+        query,
         max_results,
     )
 
-    if links:
+    if resultados:
         print(
-            f"  → SearXNG encontrou "
-            f"{len(links)} resultado(s)."
+            f"   Tavily encontrou "
+            f"{len(resultados)} resultado(s)"
+        )
+        return resultados
+
+    print("   Tavily não encontrou resultados.")
+
+    # ==========================================================
+    # 2. BING  FALLBACK
+    # ==========================================================
+
+    print("   Fallback para Bing...")
+
+    try:
+        from internet.buscador_bing import pesquisar_bing
+
+        resultados = pesquisar_bing(
+            query,
+            max_results,
         )
 
-        return links
+        if resultados:
+            print(
+                f"   Bing encontrou "
+                f"{len(resultados)} resultado(s)"
+            )
 
-    print(
-        "  → SearXNG não encontrou resultados."
-    )
+        return resultados
 
-    # ==========================================
-    # 2. BING — FALLBACK
-    # ==========================================
-
-    print(
-        "  → Tentando Bing..."
-    )
-
-    links = _buscar_bing(
-        pergunta,
-        max_results,
-    )
-
-    if links:
-        print(
-            f"  → Bing encontrou "
-            f"{len(links)} resultado(s)."
-        )
-
-        return links
-
-    print(
-        "  → Nenhum buscador encontrou resultados."
-    )
-
-    return []
-
-
-if __name__ == "__main__":
-
-    pergunta = input(
-        "O que deseja pesquisar? "
-    )
-
-    resultados = pesquisar(
-        pergunta
-    )
-
-    print(
-        "\n=== RESULTADOS ==="
-    )
-
-    for i, link in enumerate(
-        resultados,
-        1,
-    ):
-        print(
-            f"{i}. {link}"
-        )
+    except Exception as erro:
+        print(f"   Bing erro: {erro}")
+        return []

@@ -217,21 +217,13 @@ SUBSTANTIVOS_IMAGEM = [
 
 def detectar_imagem(texto: str) -> bool:
     """
-    Detecta pedidos de geração de imagem.
+    Detecta pedidos de gera??o de imagem.
 
-    Exemplos:
-
-    crie uma imagem
-    crie uma mulher
-    crie um gato
-    gere um alien
-    faça um robô
-    desenhe um guerreiro
-    cria uma cidade futurista
+    S? considera gera??o de imagem quando houver
+    verbo visual + substantivo visual expl?cito.
     """
 
     texto = normalizar_texto(texto)
-
     palavras = texto.split()
 
     tem_verbo = any(
@@ -244,48 +236,10 @@ def detectar_imagem(texto: str) -> bool:
         for palavra in SUBSTANTIVOS_IMAGEM
     )
 
-    # --------------------------------------------------------
-    # Caso explícito:
-    # "crie uma imagem"
-    # "faça uma foto"
-    # --------------------------------------------------------
-
     if tem_verbo and tem_substantivo:
         return True
 
-    # --------------------------------------------------------
-    # Pedidos naturais:
-    #
-    # "crie uma mulher"
-    # "crie um gato"
-    # "gere um alien"
-    # "faça um robô"
-    #
-    # Se houver verbo de criação e não for uma pergunta,
-    # tratamos como geração de imagem.
-    # --------------------------------------------------------
-
-    if tem_verbo:
-
-        indicadores_conversa = [
-            "como",
-            "porque",
-            "por que",
-            "o que",
-            "quem",
-            "quando",
-            "onde",
-            "qual",
-        ]
-
-        if not any(
-            indicador in palavras
-            for indicador in indicadores_conversa
-        ):
-            return True
-
     return False
-
 
 # ============================================================
 # CLASSIFICADOR
@@ -545,7 +499,43 @@ def classificar_intencao(texto: str) -> str:
             return "imagem"
 
     # ========================================================
-    # 6. DEMAIS INTENCOES
+    # 6. NEXUS / EVO / CONHECIMENTO LOCAL
+    # ========================================================
+    # Perguntas sobre o pr?prio sistema, Evo, mem?ria e
+    # enciclop?dia devem permanecer no ambiente local.
+    
+    gatilhos_conhecimento_local = [
+        "enciclopedia",
+        "enciclopedia de ferramentas",
+        "o que existe na sua enciclopedia",
+        "o que tem na sua enciclopedia",
+        "quais ferramentas tem na sua enciclopedia",
+        "quais ferramentas existem na sua enciclopedia",
+        "o que voce conhece",
+        "o que voce sabe",
+        "o que voce aprendeu",
+        "o que voce aprendeu recentemente",
+        "o que o evo aprendeu",
+        "o que o evo sabe",
+        "o que o evo conhece",
+        "o que voce descobriu",
+        "o que voce tem na memoria",
+        "o que tem na memoria",
+        "qual conhecimento voce tem",
+        "quais conhecimentos voce tem",
+        "o que existe no seu conhecimento",
+        "o que existe no seu sistema",
+        "o que tem no seu sistema",
+    ]
+
+    if any(
+        gatilho in texto_lower
+        for gatilho in gatilhos_conhecimento_local
+    ):
+        return "conhecimento"
+
+    # ========================================================
+    # 7. DEMAIS INTENCOES
     # ========================================================
 
     for intencao, palavras in INTENCOES.items():
@@ -560,9 +550,53 @@ def classificar_intencao(texto: str) -> str:
     # 7. PERGUNTAS
     # ========================================================
 
-    if "?" in texto:
+    # ========================================================
+    # 7. PESQUISA ONLINE
+    # ========================================================
+    # Uma pergunta normal N?O significa pesquisa.
+    # Pesquisa somente quando o usu?rio pede explicitamente
+    # ou quando a informa??o depende de atualiza??o.
+
+    gatilhos_pesquisa = [
+        "pesquise",
+        "pesquisa na internet",
+        "pesquisar na internet",
+        "procure na internet",
+        "procura na internet",
+        "busque na internet",
+        "busca na internet",
+        "consulte a internet",
+        "na internet",
+        "online",
+
+        "hoje",
+        "agora",
+        "atualmente",
+        "mais recente",
+        "mais recentes",
+        "?ltima vers?o",
+        "ultima versao",
+        "vers?o atual",
+        "versao atual",
+        "not?cia",
+        "noticias",
+        "not?cia de hoje",
+        "noticias de hoje",
+        "pre?o hoje",
+        "preco hoje",
+        "cota??o",
+        "cotacao",
+        "tempo em",
+        "clima",
+    ]
+
+    if any(
+        gatilho in texto_lower
+        for gatilho in gatilhos_pesquisa
+    ):
         return "pesquisa"
 
+    # Perguntas comuns permanecem no di?logo normal.
     return "conversa"
 
 def definir_objetivo(

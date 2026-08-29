@@ -1,0 +1,50 @@
+[1mdiff --git a/cerebro/executor.py b/cerebro/executor.py[m
+[1mindex 3124c81..119375a 100644[m
+[1m--- a/cerebro/executor.py[m
+[1m+++ b/cerebro/executor.py[m
+[36m@@ -434,6 +434,22 @@[m [mFONTES:[m
+ RESPOSTA:[m
+ """[m
+ [m
+[32m+[m[32m        contexto_evomas = ([m
+[32m+[m[32m            (getattr(estado, "metadados", {}) or {})[m
+[32m+[m[32m            .get("experiencia_evolutiva", "")[m
+[32m+[m[32m        )[m
+[32m+[m
+[32m+[m[32m        if contexto_evomas:[m
+[32m+[m[32m            prompt += ([m
+[32m+[m[32m                "\n\n=== EXPERIÊNCIA EVOLUTIVA DA NEXUS ===\n"[m
+[32m+[m[32m                "Use esta experiência anterior como referência para "[m
+[32m+[m[32m                "melhorar a estratégia da resposta.\n"[m
+[32m+[m[32m                "Não trate a experiência como verdade factual.\n"[m
+[32m+[m[32m                f"{contexto_evomas}\n"[m
+[32m+[m[32m                "=== FIM DA EXPERIÊNCIA EVOLUTIVA ===\n"[m
+[32m+[m[32m            )[m
+[32m+[m[32m            print("  → Contexto EvoMAS aplicado ao prompt.")[m
+[32m+[m
+         provedor = self.roteador.escolher([m
+             estado.pergunta[m
+         )[m
+[36m@@ -948,6 +964,22 @@[m [mPERGUNTA DO USUÁRIO:[m
+ RESPOSTA:[m
+ """[m
+ [m
+[32m+[m[32m        contexto_evomas = ([m
+[32m+[m[32m            (getattr(estado, "metadados", {}) or {})[m
+[32m+[m[32m            .get("experiencia_evolutiva", "")[m
+[32m+[m[32m        )[m
+[32m+[m
+[32m+[m[32m        if contexto_evomas:[m
+[32m+[m[32m            prompt += ([m
+[32m+[m[32m                "\n\n=== EXPERIÊNCIA EVOLUTIVA DA NEXUS ===\n"[m
+[32m+[m[32m                "Use esta experiência anterior como referência para "[m
+[32m+[m[32m                "melhorar a estratégia da resposta.\n"[m
+[32m+[m[32m                "Não trate a experiência como verdade factual.\n"[m
+[32m+[m[32m                f"{contexto_evomas}\n"[m
+[32m+[m[32m                "=== FIM DA EXPERIÊNCIA EVOLUTIVA ===\n"[m
+[32m+[m[32m            )[m
+[32m+[m[32m            print("  → Contexto EvoMAS aplicado ao prompt.")[m
+[32m+[m
+         provedor = self.roteador.escolher([m
+             estado.pergunta[m
+         )[m

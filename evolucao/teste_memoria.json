@@ -1,0 +1,12 @@
+[
+  {
+    "tarefa": "teste da NEXUS",
+    "acao": "tentativa 1",
+    "estado_anterior": "estado A",
+    "estado_novo": "estado B",
+    "resultado_anterior": 0.5,
+    "resultado_novo": 0.8,
+    "melhorou": true,
+    "aprendizado": "A nova estrategia funcionou melhor."
+  }
+]

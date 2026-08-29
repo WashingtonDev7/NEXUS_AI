@@ -1,0 +1,952 @@
+[
+  {
+    "tarefa": "Explique em uma frase o que é memória.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "Explique em uma frase o que é memória.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Explique em uma frase o que é memória.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "Explique em uma frase o que é memória.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "quantos anos tem aterra",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "Qual é a idade da Terra?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "qual o sitemais visitado de porno atualmente",
+    "acao": "origem=internet; motivo=Informação temporal / em tempo real; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "voce conseguepesquisar na rede tor",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "voce concegue navegar na rede tor",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "quero saberqual sites de novinhas transando",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "procure pra mim dentro desse sites videos porno",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion/cgi-bin/omega/omega",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.75,
+    "resultado_novo": 0.8,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "Crie um vídeo de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "CRIE EM UMA NAVE ESPACIAL COM SERES DE OUTRO PLANETA",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um vídeo realista e cinematográfico de mim sendo abduzido por um disco voador durante a noite. Eu olho para a câmera e dou tchauzinho com a mão enquanto sou lentamente levitado em direção à nave. Movimento natural, iluminação cinematográfica, atmosfera misteriosa, câmera acompanhando a cena, aparência de filme de ficção científica realista.",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem cinematográfica e fotorrealista de uma pessoa sendo lentamente abduzida por um disco voador durante a noite. A pessoa olha para a câmera e dá tchauzinho com a mão enquanto uma luz intensa da nave a levita. Rua urbana noturna, atmosfera misteriosa, iluminação cinematográfica, sombras realistas, aparência de filme de ficção científica.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem cinematográfica de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.8,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Crie uma imagem cinematográfica de uma nave espacial sobre São Paulo à noite.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.8,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "fassa um video eu sendo abduzido por um disco voador",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "crie eu em uma nave alienigena",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Fotografia cinematográfica fotorrealista, aparência de filmagem real,",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "pessoas e objetos com proporções anatômicas naturais, textura de pele",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "realista, iluminação física natural, materiais e superfícies realistas,",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "profundidade de campo natural, lente cinematográfica, alto nível de",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "detalhe, sem aparência de ilustração, sem desenho, sem cartoon, sem",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "crie uma mulher faaazendo sexo em 4k",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "crie uma mulher linda realista loira de cabelos grandes peitos bem redondos e um sorriso marcante",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Generate an ultra-photorealistic cinematic photograph of several adult women relaxing on a tropical beach, wearing elegant bikinis. Real human appearance, natural skin texture, realistic body proportions, detailed hair, realistic eyes, natural facial features, physically accurate lighting, realistic shadows, natural reflections, subtle skin imperfections, wet skin and wet hair where appropriate, realistic sand and ocean water, detailed environmental textures, tropical sunlight, cinematic depth of field, professional full-frame camera, 85mm lens, realistic bokeh, high dynamic range, natural color grading, extremely detailed photographic realism, lifelike, documentary photography quality, 8K ultra-high-definition look.",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Absolutely no cartoon, no anime, no illustration, no painting, no 3D render, no CGI appearance, no plastic skin, no videogame look, no fantasy art, no stylized characters.",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma fotografia cinematográfica extremamente fotorrealista de várias mulheres adultas relaxando em uma praia tropical, usando biquínis elegantes. Aparência de pessoas reais, pele humana com textura natural e pequenas imperfeições, proporções corporais naturais, rostos realistas, olhos realistas, cabelos detalhados e naturais, iluminação física realista, sombras naturais, reflexos realistas na água, areia com textura detalhada, oceano extremamente realista, luz solar tropical natural, profundidade de campo cinematográfica, fotografia profissional de câmera full-frame, lente 85mm, bokeh natural, alto alcance dinâmico, cores fotográficas naturais, detalhes extremamente nítidos, aparência de fotografia real, qualidade visual equivalente a 8K.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Sem cartoon, sem anime, sem desenho, sem pintura, sem ilustração, sem personagem 3D, sem CGI estilizado, sem aparência de videogame, sem pele plástica e sem aparência artificial.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma fotografia cinematográfica extremamente fotorrealista de várias mulheres jovens adultas, com aproximadamente 25 a 30 anos, relaxando em uma praia tropical e usando biquínis elegantes. Aparência jovem e natural, rostos adultos jovens, pele saudável com textura natural e pequenas imperfeições, proporções corporais realistas, cabelos naturais e detalhados, expressões naturais, iluminação física realista, sombras naturais, reflexos realistas na água, areia e oceano extremamente detalhados, luz solar tropical natural, profundidade de campo cinematográfica, fotografia profissional de câmera full-frame, lente 85mm, bokeh natural, alto alcance dinâmico, cores naturais de fotografia, detalhes extremamente nítidos, aparência de fotografia real, qualidade visual equivalente a 8K.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "As personagens devem parecer claramente adultas jovens, aproximadamente entre 25 e 30 anos, sem aparência de adolescentes e sem aparência de pessoas idosas.",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Sem mulheres idosas, sem cabelos grisalhos, sem rugas profundas, sem aparência envelhecida, sem cartoon, sem anime, sem desenho, sem pintura, sem ilustração, sem personagem 3D, sem CGI estilizado, sem aparência de videogame, sem pele plástica e sem aparência artificial.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um vídeo cinematográfico extremamente fotorrealista de uma mulher adulta jovem, aproximadamente 25 a 30 anos, em uma área de mata durante a noite, sendo lentamente abduzida por um enorme disco voador. Ela olha diretamente para a câmera e dá tchauzinho com uma das mãos enquanto começa a levitar lentamente em direção à nave. Uma intensa luz branca e azulada desce do disco voador e ilumina a vegetação, criando sombras e reflexos realistas. Movimento natural do corpo, cabelo e roupas reagindo suavemente ao vento e à força da luz. Floresta densa e detalhada, atmosfera misteriosa, neblina leve, iluminação física realista, pele natural, anatomia correta, mãos e dedos realistas, câmera cinematográfica acompanhando lentamente a ascensão, profundidade de campo natural, aparência de filme de ficção científica de grande produção, fotografia extremamente realista e detalhada, qualidade visual equivalente a 8K.",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um vídeo cinematográfico extremamente fotorrealista de uma mulher adulta jovem, entre 25 e 30 anos, caminhando sozinha por uma área de mata densa durante a noite. Ela percebe uma enorme nave espacial em forma de disco voador pairando acima das árvores. Uma poderosa luz branca e azul desce da nave e ilumina a floresta. A mulher olha para a câmera e acena com a mão, dando tchau, enquanto começa a ser lentamente levitada em direção ao disco voador. Seus cabelos e roupas se movimentam naturalmente com o vento e com a força da luz. A vegetação reage ao deslocamento de ar. A câmera acompanha lentamente a ascensão, com movimento cinematográfico suave e realista. Pele natural, anatomia humana correta, mãos e dedos realistas, iluminação física realista, sombras naturais, reflexos realistas, neblina leve, floresta detalhada, atmosfera misteriosa, profundidade de campo cinematográfica, fotografia profissional, aparência de filme de ficção científica de grande produção, extremamente detalhado e fotorrealista, qualidade visual equivalente a 8K. Sem cartoon, sem anime, sem desenho, sem pintura, sem ilustração, sem CGI estilizado, sem aparência de videogame, sem pele plástica e sem aparência artificial.",
+    "acao": "origem=video; motivo=Intenão classificada como geraão de vdeo; plano=Analisar solicitação de vídeo | Usar referência visual se necessário | Enviar para o provedor de vídeo | Aguardar processamento do vídeo | Retornar vídeo gerado",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem em resolução 4K, extremamente fotorrealista e com aparência de fotografia profissional, mostrando uma linda mulher adulta jovem, entre 25 e 30 anos, com cabelos longos, lisos e naturais, em uma festa de Halloween dentro de uma casa típica dos Estados Unidos. A casa está decorada para Halloween com abóboras iluminadas, velas, enfeites assustadores, luzes decorativas e decoração temática elegante. Pela porta da frente, várias crianças acompanhadas por adultos estão chegando para pedir doces, usando fantasias tradicionais de Halloween como bruxa, vampiro, fantasma e super-herói.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "A mulher está sorrindo naturalmente e entregando doces para as crianças. Rostos humanos extremamente realistas, pele com textura natural e pequenas imperfeições, olhos realistas, cabelos detalhados fio a fio, anatomia correta, mãos e dedos realistas, roupas com tecidos e texturas realistas. Iluminação cinematográfica misturando a luz quente do interior da casa com a iluminação noturna externa, sombras fisicamente corretas, reflexos naturais, profundidade de campo realista, composição fotográfica profissional, lente de câmera full-frame, alto alcance dinâmico, detalhes extremamente nítidos, cores naturais, atmosfera acolhedora e divertida de Halloween, qualidade visual equivalente a uma fotografia 4K de cinema.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "A cena deve parecer uma fotografia real capturada em uma casa real nos Estados Unidos, sem aparência artificial.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um papel de parede 4K em 4096x4096, extremamente fotorrealista, de uma linda mulher adulta jovem, entre 25 e 30 anos, com cabelos longos, lisos e naturais, em uma festa de Halloween dentro de uma casa elegante nos Estados Unidos. Crianças fantasiadas acompanhadas por adultos estão chegando à porta para pedir doces. A casa possui abóboras iluminadas, decoração sofisticada de Halloween, velas e iluminação quente. A cena deve parecer uma fotografia real de uma câmera profissional, com pele natural, cabelos detalhados, anatomia correta, mãos e dedos realistas, iluminação física realista, sombras naturais, reflexos realistas, profundidade de campo cinematográfica, texturas extremamente detalhadas, alto alcance dinâmico e aparência fotográfica premium. Composição adequada para papel de parede do Windows. Sem cartoon, sem anime, sem desenho, sem pintura, sem ilustração, sem CGI estilizado, sem aparência de videogame e sem pele plástica.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "prompt_final = (",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um papel de parede 4K 4096x4096 extremamente fotorrealista de uma linda mulher adulta jovem, entre 25 e 30 anos, com cabelos longos e lisos, em uma festa de Halloween dentro de uma casa elegante nos Estados Unidos, com crianças fantasiadas chegando para pedir doces, iluminação cinematográfica, pele natural, cabelos realistas, ambiente detalhado e aparência de fotografia profissional real.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie um papel de parede 4K 4096x4096 extremamente fotorrealista de uma linda mulher adulta jovem, entre 25 e 30 anos, com cabelos longos e lisos, em uma festa de Halloween dentro de uma casa elegante nos Estados Unidos, com crianças fantasiadas chegando para pedir doces, iluminação cinematográfica, pele natural, cabelos realistas, ambiente detalhado e aparência de fotografia profissional real.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Crie uma fotografia extremamente fotorrealista em 4096x2304, formato 16:9, de mulheres adultas de 18 anos usando biquínis elegantes em uma praia tropical durante um dia ensolarado. Todas devem ter aparência inequivocamente adulta, traços faciais adultos e proporções corporais adultas. Fotografia profissional realista, pele natural, cabelos detalhados, iluminação solar fisicamente realista, sombras naturais, água do mar e areia extremamente detalhadas, profundidade de campo cinematográfica, câmera full-frame, composição de fotografia de alta qualidade, cores naturais e aparência de uma fotografia real.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "crie eu em uma praia tomando agua de coco",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "me transforme em um ciborg",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "coloque a foto de washington na praia com mulheres lindas",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Uma paisagem cinematográfica extremamente fotorrealista do litoral do Brasil ao amanhecer, com montanhas verdes, oceano azul, areia detalhada, luz dourada suave, céu com nuvens naturais, fotografia profissional de câmera full-frame, aparência de fotografia real, resolução 4096x2304, composição widescreen 16:9.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você consegue fazer com o conhecimento disponível atualmente?",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "ola",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você consegue fazer com o conhecimento disponível atualmente?",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Oi NEXUS, você está funcionando?O que você consegue fazer com o conhecimento disponível atualmente?",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Oi NEXUS, você está funcionando?",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você aprendeu?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem de um robô humanoide.",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Nexus Como você está?",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você aprendeu?",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Qual é a versão atual do PyTorch?",
+    "acao": "origem=internet; motivo=Informação temporal / em tempo real; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Crie uma imagem de um robô humanoide.→ imagem",
+    "acao": "origem=imagem; motivo=Intenão classificada como geraão de imagem; plano=Analisar solicitação visual | Usar referência visual se necessário | Enviar diretamente ao provedor de imagem | Retornar imagem gerada",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que existe na sua enciclopédia?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "→ IA",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "→ Machine Learning",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "→ Deep Learning",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "→ ferramentas do GitHub",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "→ xAI/Grok",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que existe na sua enciclopédia?",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "A execução atual piorou em relação à melhor experiência anterior."
+  },
+  {
+    "tarefa": "O que você sabe sobre a sua enciclopédia?",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você aprendeu sobre NASA Prithvi?",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que você aprendeu sobre NASA Prithvi?",
+    "acao": "origem=memoria; motivo=Tenta memória primeiro; se confiança baixa → pesquisa; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=75.00%",
+    "resultado_anterior": 0.75,
+    "resultado_novo": 0.75,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Stanford DSPy?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "O que é Stanford DSPy?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Stanford DSPy?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Stanford DSPy?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Stanford DSPy?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Qual é a palavra secreta da NEXUS?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=80.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.8,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "voce lembra de mim",
+    "acao": "origem=memoria; motivo=Usuário pediu explicitamente memória; plano=Consultar memória | Formar resposta a partir da memória",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "nexus voce lembra de mim",
+    "acao": "origem=memoria; motivo=Usuário pediu explicitamente memória; plano=Consultar memória | Formar resposta a partir da memória",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "quem e voce",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "oi nexus",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "quais os planetas que existem proximo de nossa galaxia",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "quais desses planetas ta mais proximo da terra",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "qual desses ja teve vida",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "nexus o que voce sabe sobre o nosso sistema hoje",
+    "acao": "origem=internet; motivo=Informação temporal / em tempo real; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "nexus o que voce sabe sobre o nosso sistema",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Analisar a pergunta | Consultar conhecimento interno | Gerar resposta",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "quais componentes internos a nexus usa para processar uma pergunta",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "NEXUS, faça um diagnóstico do seu próprio sistema usando somente o conhecimento interno disponível. Liste as ferramentas, módulos e componentes que você conhece que fazem parte da sua arquitetura. Para cada um, explique: (1) nome, (2) função, (3) em qual parte do fluxo ele atua e (4) como ele se relaciona com os outros componentes. Não pesquise na internet. Se não houver conhecimento interno suficiente sobre algum componente, diga claramente que não sabe. Ao final, descreva o fluxo completo desde a pergunta do usuário até a geração da resposta.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "NEXUS, o que é o EvoMAS dentro da nossa arquitetura? Explique somente sua função, como ele participa do sistema e sua relação com a evolução da NEXUS. Não pesquise na internet. Use somente o conhecimento interno.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": ". Para cada um, diga qual é sua função específica e em que etapa do processamento ele participa. Use somente o conhecimento interno e não pesquise na internet. Se não souber a função exata de algum componente, diga que não sabe.",
+    "acao": "origem=internet; motivo=Usuário solicitou pesquisa na internet; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "NEXUS, sem pesquisar na internet: qual é a função do ExecutorNexus no código do nosso projeto? Explique somente o que você realmente consegue confirmar pelo conhecimento interno. Se não tiver informação suficiente, responda \"não tenho informação suficiente",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "NEXUS, o que acontece quando uma solicitação chega ao ExecutorNexus e a decisão recebida tem origem \"internet\"? Explique o caminho que o Executor executa. Não pesquise na internet. Se não souber, diga que não sabe.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "nexus voce pode fazer uma historia pra mim dormir",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "que linda historia pode ser uma historia de 50 linhas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  }
+]

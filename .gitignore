@@ -28,3 +28,11 @@ cerebro.backup.20260827_181010/
 *.bak
 *.backup*
 memoria/chroma_db/
+# Repositorios externos baixados
+SWE-bench/
+enciclopedia_ferramentas/
+laboratorio_evolucao/Agent-KB/
+
+# Backups individuais
+*_backup_*.py
+*_backup.py

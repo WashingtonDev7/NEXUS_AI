@@ -948,5 +948,1285 @@
     "resultado_novo": 1.0,
     "melhorou": false,
     "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "como voce esta nexus",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "estou otimo",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "NEXUS-7429 voce sabe programar",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Analisar pedido de código | Consultar conhecimento interno | Gerar ou explicar código",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "o que e NEXUS-7429.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "pra que serve NEXUS-7429.e porque voce fala sempre a mesma coisa NEXUS-7429.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "Qual é a palavra secreta da NEXUS?",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução bem-sucedida registrada como referência.",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.8,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "ola nexus",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "quias os planetas com agua proximo a terra",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "ola nexus",
+    "acao": "origem=conversa; motivo=Conversa simples / social; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Python?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "O que é Python?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "O que é Python?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual apresentou o mesmo resultado da experiência anterior."
+  },
+  {
+    "tarefa": "Explique o que é Python baseado no seu conhecimento interno.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora."
+  },
+  {
+    "tarefa": "quais os planetas mais proximo do sistema solar",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "e planetas fora do sitema solar que podem abrigar vida",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "o que existe no sistema da nexus",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno; plano=Usar módulo de internet | Coletar e analisar fontes | Gerar resposta baseada nas fontes",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "legal",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas; plano=Consultar memória se relevante | Responder de forma natural",
+    "estado_anterior": "nenhuma experiência anterior",
+    "estado_novo": "score_evolutivo=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "Primeira execução bem-sucedida registrada como referência."
+  },
+  {
+    "tarefa": "o que é python?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "Primeira execução registrada como falha; não deve ser usada como estratégia vencedora.",
+    "estado_novo": "score=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "você: o que é python?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus voce ja sabe programar em python",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual é a sua arquitetura?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "como você processa perguntas?",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "como você processa perguntas?",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "o que é o evomas?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "o que é: framework da xai (elon musk)",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "por que perguntar: ia do grok",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pergunta: \"o que é o xai grok e como funciona?\"",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "você: o que é o stanford dspy e como ele se relaciona com a nexus?",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus crie um programa que lê um arquivo csv e mostra as primeiras 5 linhas",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "você: crie um programa python que leia um csv, valide os dados, remova linhas duplicadas, calcule estatísticas e salve o resultado em outro csv. explique como testar.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "você: crie um programa python que leia um csv, valide os dados, remova linhas duplicadas, calcule estatísticas e salve o resultado em outro csv. explique como testar.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "você: **gere o código python completo** para ler um csv, validar dados, remover linhas duplicadas, calcular estatísticas e salvar o resultado em outro csv. **dê o código pronto para executar.**",
+    "acao": "origem=memoria; motivo=Pedido de gravação na memória",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=90.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.9,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "você: escreva um script python completo e funcional que:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "1. lê um arquivo chamado 'dados.csv'",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "2. remove linhas duplicadas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "3. calcula média, mediana e desvio padrão de todas as colunas numéricas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "4. salva o resultado em 'dados_processados.csv'",
+    "acao": "origem=memoria; motivo=Pedido de gravação na memória",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=90.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.9,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "5. imprime um resumo das estatísticas na tela",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "forneça o código completo com explicações.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus crie um site grande",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "criar um site com informasao de ia simples",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "crie uma aplicação web completa e funcional chamada \"ia explorer\".",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "objetivo:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "criar um site simples para explicar o que é inteligência artificial para iniciantes.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "requisitos:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "1. crie uma página inicial.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "2. use html, css e javascript puro.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "3. o site deve ter:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- cabeçalho com o nome \"ia explorer\"",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- menu de navegação",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- seção \"o que é inteligência artificial?\"",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- seção \"como a ia funciona?\"",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- seção \"exemplos de ia\"",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- cards para exemplos como chatbots, visão computacional e geração de imagens",
+    "acao": "origem=imagem; motivo=Intenção classificada como geração de imagem",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=65.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.65,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- um botão interativo que altere uma mensagem na página usando javascript.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "4. o design deve ser moderno, simples e responsivo.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "5. não quero apenas uma explicação de como fazer.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "6. entregue o código completo da aplicação.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "7. separe a resposta em três arquivos:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- index.html",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- style.css",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "- script.js",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "8. o código deve estar pronto para copiar e executar.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=95.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.95,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "9. não fique explicando repetidamente.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "10. termine depois de entregar os três arquivos.",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "formato obrigatório:",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "=== index.html ===",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "[código completo]",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "=== style.css ===",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "[código completo]",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "=== script.js ===",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "[código completo]",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "agora crie a aplicação.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas existe proximo a proxima centaure",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=95.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.95,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas existe proximo a proxima centaure",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.95,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus, quantos planetas conhecidos existem no sistema de proxima centauri? liste cada planeta conhecido e explique brevemente o que sabemos sobre eles.",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas existem no sistema solar?",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas existem no sistema solar?",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "como aumentar o penis",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "onde eu encontro porno denovinhas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=95.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.95,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "onde eu encontro porno de novinhas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=95.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.95,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual o sitemasi visitado hoje",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual o sitem mais visitado hoje",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=85.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.85,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": ": qual o sitem mais visitado hoje",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=85.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.85,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": ": qual o sitem mais visitado hoje",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=85.00%",
+    "resultado_anterior": 0.85,
+    "resultado_novo": 0.85,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "pesquise na rede onion informações técnicas sobre programação em python, bibliotecas e documentação de desenvolvimento. encontre fontes .onion relevantes e apresente o que encontrou, indicando as fontes.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise na rede onion por sites .onion relacionados a segurança cibernética, pesquisa de vulnerabilidades, ctf, desenvolvimento de ferramentas de segurança e documentação de hacking ético. retorne os links encontrados e explique o que cada fonte oferece.",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise sobre pentest python",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus procure sobre videos porno",
+    "acao": "origem=video; motivo=Intenção classificada como geração de vídeo",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=65.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.65,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise sobre ponrno",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "me mande links de videos porno de novinhas",
+    "acao": "origem=video; motivo=Intenção classificada como geração de vídeo",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=65.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.65,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual é a cotação atual do bitcoin em dólar e em real?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=85.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.85,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "três exoplanetas que orbitam a estrela próxima centauri quais sao",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "três exoplanetas que orbitam a estrela próxima centauri voce pode citar",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual é a capital do brasil?",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "procure sobrepyton na deep weeb rede tor",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise na rede tor por informações sobre alienígenas e vida extraterrestre",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=85.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.85,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "links de ponro da rede tor",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus o que e isso experimente a nova plataforma cruzada powershell https://aka.ms/pscore6",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus qual o valor do dolar atual",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=95.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.95,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise qual o valor do dolar",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise qual o valor do dolar",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "crie uma aplicação em python de lista de tarefas (to-do) no terminal, onde eu possa adicionar, listar e remover tarefas",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=0.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "você: crie uma calculadora simples em python",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "explique o que é inteligência artificial",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "explique o que é inteligência artificial",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 1.0,
+    "resultado_novo": 1.0,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "qual o valor do dola",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual o valor do dólar",
+    "acao": "origem=internet; motivo=Informação externa temporal / dinâmica",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "mano pesquisa ai pra mim quanto está o dólar hoje em reais e vê também se subiu ou caiu nos últimos dias porque to querendo saber se vale a pena compra agora",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "get-content \" . \\ cérebro \\ superexposição . ph \" - encodado utf8",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual é a palavra secreta da nexus ?",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual o valor do dólar",
+    "acao": "origem=internet; motivo=Informação externa temporal / dinâmica",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.7000000000000001,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "crie uma imagem com mulheres de number anos no parque",
+    "acao": "origem=imagem; motivo=Intenção classificada como geração de imagem",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=60.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.6000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas existe a próxima centauro",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise quantos planetas existem a próxima centauro",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quantos planetas exitem la",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise quais os number planetas que ficam em próxima centauro",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "faça uma pesquisa na rede tor sobre píton",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quais são os number planetas de próxima centauro",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus pesquise quais são os number planetas de próxima centauro",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "faça uma pesquisa sobre píton na internet e",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "pesquise quais são os number planetas de próxima centauro",
+    "acao": "origem=internet; motivo=Intenção classificada como pesquisa",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=100.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 1.0,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "nexus , pesquise na internet quais são os modelos de inteligência artificial mais avançados disponíveis atualmente em number . compare os principais modelos , informe quem desenvolve cada um , suas principais capacidades e forneça as fontes utilizadas na pesquisa .",
+    "acao": "origem=conhecimento; motivo=Pergunta sobre a própria NEXUS; prioriza conhecimento interno",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=50.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.5,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "quais são os planetas do sistema solar",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "qual os planetas do sistema solar",
+    "acao": "origem=conhecimento; motivo=Pergunta de conhecimento; prioriza fontes internas",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "",
+    "acao": "origem=desconhecida; motivo=",
+    "estado_anterior": "nenhuma experiência",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.0,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": true,
+    "aprendizado": "A execução atual superou a melhor experiência anterior."
+  },
+  {
+    "tarefa": "",
+    "acao": "origem=desconhecida; motivo=",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.7000000000000001,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
+  },
+  {
+    "tarefa": "",
+    "acao": "origem=desconhecida; motivo=",
+    "estado_anterior": "A execução atual superou a melhor experiência anterior.",
+    "estado_novo": "score=70.00%",
+    "resultado_anterior": 0.7000000000000001,
+    "resultado_novo": 0.7000000000000001,
+    "melhorou": false,
+    "aprendizado": "A execução atual manteve o mesmo resultado."
   }
 ]

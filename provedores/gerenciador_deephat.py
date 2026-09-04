@@ -1,9 +1,9 @@
-
+﻿
 """
-Gerenciador automático do servidor DeepHat.
+Gerenciador automÃ¡tico do servidor DeepHat.
 
-A NEXUS inicia o llama-server quando necessário e
-espera o servidor realmente ficar saudável antes
+A NEXUS inicia o llama-server quando necessÃ¡rio e
+espera o servidor realmente ficar saudÃ¡vel antes
 de continuar.
 """
 
@@ -27,9 +27,9 @@ _processo_deephat = None
 
 def servidor_disponivel() -> bool:
     """
-    Verifica se o DeepHat está realmente saudável.
+    Verifica se o DeepHat estÃ¡ realmente saudÃ¡vel.
 
-    Não basta a porta 8080 estar aberta.
+    NÃ£o basta a porta 8080 estar aberta.
     O endpoint /health precisa responder HTTP 200
     com status OK.
     """
@@ -46,40 +46,40 @@ def servidor_disponivel() -> bool:
         return False
 
 
-def iniciar_deephat(timeout=60) -> bool:
+def iniciar_deephat(timeout=180) -> bool:
     """
-    Garante que o DeepHat esteja rodando e saudável.
+    Garante que o DeepHat esteja rodando e saudÃ¡vel.
 
-    Se já estiver saudável, retorna True.
+    Se jÃ¡ estiver saudÃ¡vel, retorna True.
 
-    Caso contrário, inicia o llama-server e espera
-    até que o endpoint /health responda corretamente.
+    Caso contrÃ¡rio, inicia o llama-server e espera
+    atÃ© que o endpoint /health responda corretamente.
     """
 
     global _processo_deephat
 
     # --------------------------------------------------
-    # 1. Verificar se já está saudável
+    # 1. Verificar se jÃ¡ estÃ¡ saudÃ¡vel
     # --------------------------------------------------
 
     if servidor_disponivel():
-        print("NEXUS: DeepHat já está rodando.")
+        print("NEXUS: DeepHat jÃ¡ estÃ¡ rodando.")
         return True
 
-    print("NEXUS: DeepHat não está rodando.")
+    print("NEXUS: DeepHat nÃ£o estÃ¡ rodando.")
     print("NEXUS: iniciando llama-server...")
 
     # --------------------------------------------------
-    # 2. Verificar arquivos necessários
+    # 2. Verificar arquivos necessÃ¡rios
     # --------------------------------------------------
 
     if not os.path.exists(LLAMA_SERVER):
-        print("NEXUS: ERRO — llama-server não encontrado:")
+        print("NEXUS: ERRO â€” llama-server nÃ£o encontrado:")
         print(LLAMA_SERVER)
         return False
 
     if not os.path.exists(MODELO):
-        print("NEXUS: ERRO — modelo DeepHat não encontrado:")
+        print("NEXUS: ERRO â€” modelo DeepHat nÃ£o encontrado:")
         print(MODELO)
         return False
 
@@ -108,7 +108,7 @@ def iniciar_deephat(timeout=60) -> bool:
         return False
 
     # --------------------------------------------------
-    # 4. Esperar o servidor ficar realmente saudável
+    # 4. Esperar o servidor ficar realmente saudÃ¡vel
     # --------------------------------------------------
 
     print("NEXUS: aguardando DeepHat carregar...")
@@ -120,8 +120,8 @@ def iniciar_deephat(timeout=60) -> bool:
         # Primeiro verifica o processo
         if _processo_deephat.poll() is not None:
             print(
-                "NEXUS: ERRO — llama-server encerrou "
-                "antes de ficar disponível."
+                "NEXUS: ERRO â€” llama-server encerrou "
+                "antes de ficar disponÃ­vel."
             )
             return False
 
@@ -129,10 +129,10 @@ def iniciar_deephat(timeout=60) -> bool:
         if servidor_disponivel():
             print("NEXUS: DeepHat iniciado com sucesso!")
             print(
-                f"NEXUS: servidor disponível em "
+                f"NEXUS: servidor disponÃ­vel em "
                 f"http://{HOST}:{PORTA}"
             )
-            print("NEXUS: health check → OK")
+            print("NEXUS: health check â†’ OK")
             return True
 
         time.sleep(0.5)
@@ -142,7 +142,7 @@ def iniciar_deephat(timeout=60) -> bool:
     # --------------------------------------------------
 
     print(f"NEXUS: tempo limite de {timeout}s atingido.")
-    print("NEXUS: DeepHat não ficou saudável.")
+    print("NEXUS: DeepHat nÃ£o ficou saudÃ¡vel.")
 
     return False
 
@@ -171,8 +171,8 @@ def parar_deephat():
         except subprocess.TimeoutExpired:
 
             print(
-                "NEXUS: DeepHat não encerrou normalmente. "
-                "Forçando encerramento..."
+                "NEXUS: DeepHat nÃ£o encerrou normalmente. "
+                "ForÃ§ando encerramento..."
             )
 
             _processo_deephat.kill()
@@ -185,6 +185,7 @@ if __name__ == "__main__":
     print("Verificando DeepHat...")
 
     if iniciar_deephat():
-        print("Disponível: True")
+        print("DisponÃ­vel: True")
     else:
-        print("Disponível: False")
+        print("DisponÃ­vel: False")
+

@@ -1,7 +1,7 @@
 ﻿"""
 Ponte DSPy da NEXUS_AI.
 
-DSPy atua como camada de programação/orquestração
+DSPy atua como camada de programacao/orquestracao
 sobre o modelo DeepHat disponibilizado pelo llama-server.
 """
 
@@ -9,7 +9,7 @@ import dspy
 
 
 # ==========================================================
-# CONFIGURAÇÃO
+# CONFIGURACAO
 # ==========================================================
 
 MODEL = r"F:\NEXUS\models\DeepHat\DeepHat-V1-7B.Q4_K_M.gguf"
@@ -21,7 +21,7 @@ lm = dspy.LM(
     api_base=API_BASE,
     api_key="no-key-required",
     temperature=0.2,
-    max_tokens=300,
+    max_tokens=4096,
 )
 
 dspy.configure(lm=lm)
@@ -37,15 +37,15 @@ class ResponderNexus(dspy.Signature):
     """
 
     pergunta: str = dspy.InputField(
-        desc="Pergunta ou solicitação do usuário."
+        desc="Pergunta ou solicitacao do usuario."
     )
 
     contexto: str = dspy.InputField(
-        desc="Contexto recuperado pela memória, RAG ou enciclopédia."
+        desc="Contexto recuperado pela memoria, RAG ou enciclopedia."
     )
 
     resposta: str = dspy.OutputField(
-        desc="Resposta clara, útil e fundamentada no contexto."
+        desc="Resposta clara, util e fundamentada no contexto."
     )
 
 
@@ -59,7 +59,7 @@ _responder = dspy.Predict(ResponderNexus)
 def responder(pergunta: str, contexto: str = "") -> str:
     """
     Envia pergunta + contexto para o programa DSPy
-    utilizando o DeepHat através do llama-server.
+    utilizando o DeepHat atraves do llama-server.
     """
 
     resultado = _responder(

@@ -1,0 +1,4 @@
+SocksPort 127.0.0.1:9050
+DataDirectory F:\NEXUS\NEXUS_AI\infra\tor\data
+GeoIPFile F:\NEXUS\NEXUS_AI\infra\tor\data\geoip
+GeoIPv6File F:\NEXUS\NEXUS_AI\infra\tor\data\geoip6

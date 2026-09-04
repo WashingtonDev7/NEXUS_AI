@@ -1,158 +1,212 @@
-
 #!/usr/bin/env python3
 """
-NEXUS_AI v2.0
-Assistente inteligente modular criado por Washington Toscano.
+NEXUS_AI v3.0 com NexusAgent (auto-evolutivo)
+Integração do motor de IA local mais avançado.
 """
+
+import sys
+import json
+import subprocess
+from pathlib import Path
 
 from cerebro.ciclo import CicloNexus
 from cerebro.identidade import NOME, VERSAO, CRIADOR
-from memoria.memoria import guardar_informacao
-from provedores.gerenciador_deephat import (
-    iniciar_deephat,
-    parar_deephat,
-)
+from provedores.gerenciador_deephat import parar_deephat
 
+# ============================================================
+# CONFIGURAÇÃO DOS CAMINHOS
+# ============================================================
+BASE_DIR = Path(__file__).parent
+NEXUS_AGENT_DIR = Path("F:/NEXUS/nexus-agent")
+NEXUS_VENV_PYTHON = NEXUS_AGENT_DIR / "venv" / "Scripts" / "python.exe"
+NEXUS_CMD = None
+NEXUS_DISPONIVEL = False
 
-def main():
-    # ==========================================================
-    # Inicialização automática do DeepHat
-    # ==========================================================
-
-    print("NEXUS_AI: verificando servidor DeepHat...")
-
-    if iniciar_deephat():
-        print("NEXUS_AI: DeepHat pronto.")
-    else:
-        print("NEXUS_AI: Não foi possível iniciar o DeepHat.")
-        print("NEXUS_AI: Continuando com os outros componentes disponíveis.")
-
+# ============================================================
+# DETECÇÃO DO NEXUSAGENT
+# ============================================================
+if NEXUS_VENV_PYTHON.exists():
+    test_cmd = [str(NEXUS_VENV_PYTHON), "-m", "nexus", "status"]
     try:
-        # ======================================================
-        # Inicialização do cérebro da NEXUS
-        # ======================================================
+        result = subprocess.run(test_cmd, capture_output=True, timeout=10)
+        if result.returncode == 0:
+            NEXUS_CMD = [str(NEXUS_VENV_PYTHON), "-m", "nexus"]
+            NEXUS_DISPONIVEL = True
+            print("🧠 NexusAgent detectado (via python -m nexus).")
+        else:
+            print("⚠️ NexusAgent não respondeu (código de saída != 0).")
+    except subprocess.TimeoutExpired:
+        print("⚠️ NexusAgent não respondeu dentro do tempo limite (10s).")
+    except Exception as e:
+        print(f"⚠️ Erro ao testar NexusAgent: {e}")
 
-        nexus = CicloNexus()
+if not NEXUS_DISPONIVEL:
+    nexus_exe = NEXUS_AGENT_DIR / "venv" / "Scripts" / "nexus.exe"
+    if nexus_exe.exists():
+        try:
+            result2 = subprocess.run([str(nexus_exe), "status"], capture_output=True, timeout=10)
+            if result2.returncode == 0:
+                NEXUS_CMD = [str(nexus_exe)]
+                NEXUS_DISPONIVEL = True
+                print("🧠 NexusAgent detectado (via nexus.exe).")
+        except subprocess.TimeoutExpired:
+            print("⚠️ NexusAgent (exe) não respondeu dentro do tempo limite.")
+        except Exception as e:
+            print(f"⚠️ Erro ao testar nexus.exe: {e}")
 
-        print("=" * 50)
-        print(f"  {NOME} v{VERSAO}")
-        print(f"  Criado por {CRIADOR}")
-        print("=" * 50)
+if not NEXUS_DISPONIVEL:
+    try:
+        result3 = subprocess.run(["nexus", "status"], capture_output=True, timeout=10)
+        if result3.returncode == 0:
+            NEXUS_CMD = ["nexus"]
+            NEXUS_DISPONIVEL = True
+            print("🧠 NexusAgent detectado (comando global).")
+    except:
+        pass
 
-        print("Digite sua mensagem. Comandos especiais:")
-        print("  sair     → encerra")
-        print("  status   → mostra status do sistema")
-        print()
+if not NEXUS_DISPONIVEL:
+    print("⚠️ NexusAgent não encontrado. Usando fallback.")
 
-        while True:
-            try:
-                mensagem = input("Você: ").strip()
+# ============================================================
+# FUNÇÃO PARA CHAMAR O NEXUSAGENT (COM DETECÇÃO DE SKILLS)
+# ============================================================
+def chamar_nexus(pergunta: str) -> str:
+    """Chama o NexusAgent e retorna a resposta.
+       Se a resposta for uma skill (código Python), retorna None para acionar fallback.
+    """
+    if not NEXUS_DISPONIVEL or not NEXUS_CMD:
+        return None
+    try:
+        resultado = subprocess.run(
+            NEXUS_CMD + ["run", pergunta],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            timeout=90
+        )
+        if resultado.returncode == 0:
+            saida = resultado.stdout
+            if "Agent Response:" in saida:
+                partes = saida.split("Agent Response:", 1)
+                resposta = partes[1].strip()
+                linhas = resposta.split("\n")
+                linhas_filtradas = [l for l in linhas if not l.startswith("┌") and not l.startswith("└")]
+                resposta_limpa = "\n".join(linhas_filtradas).strip()
 
-            except (KeyboardInterrupt, EOFError):
-                print("\nNEXUS_AI: Até logo!")
-                break
+                # --- DETECTA SE É UMA SKILL (código Python) ---
+                if ("[NEW SKILL]" in resposta_limpa or
+                    "```python" in resposta_limpa or
+                    "def " in resposta_limpa and "return" in resposta_limpa):
+                    print("🔧 NexusAgent gerou uma skill em vez de resposta direta. Usando fallback...")
+                    return None  # aciona fallback
+                return resposta_limpa
+            return saida.strip()
+        else:
+            return f"Erro no NexusAgent: {resultado.stderr}"
+    except subprocess.TimeoutExpired:
+        return "Erro: tempo limite excedido (90s)."
+    except Exception as e:
+        return f"Erro ao chamar NexusAgent: {e}"
 
-            if not mensagem:
-                continue
+# ============================================================
+# FALLBACK: AGENT-KB (COM BASE DE CONHECIMENTO LOCAL)
+# ============================================================
+AGENT_KB_PATH = BASE_DIR / "laboratorio_evolucao" / "Agent-KB" / "Agent-KB-GAIA" / "experimento_nexus"
+sys.path.insert(0, str(AGENT_KB_PATH))
+AGENT_KB_DISPONIVEL = False
+try:
+    from orchestrator_nexus import agent_kb_solve
+    AGENT_KB_DISPONIVEL = True
+    print("🧠 Agent-KB disponível como fallback.")
+except ImportError as e:
+    print(f"⚠️ Agent-KB não disponível: {e}")
 
-            # ==================================================
-            # Comando sair
-            # ==================================================
+CONHECIMENTO_PATH = AGENT_KB_PATH / "conhecimento.json" if AGENT_KB_PATH.exists() else None
 
-            if mensagem.lower() in ("sair", "exit", "quit"):
-                print("NEXUS_AI: Até logo, Washington!")
-                break
+# ============================================================
+# MAIN
+# ============================================================
+def main():
+    nexus = CicloNexus()
+    print("=" * 50)
+    print(f"  {NOME} v{VERSAO}")
+    print(f"  Criado por {CRIADOR}")
+    if NEXUS_DISPONIVEL:
+        print("  🧠 Motor: NexusAgent (auto-evolutivo)")
+    elif AGENT_KB_DISPONIVEL:
+        print("  🧠 Motor: Agent-KB (fallback)")
+    else:
+        print("  🧠 Motor: CicloNexus (básico)")
+    print("=" * 50)
+    print("\nComandos:")
+    print("  sair       → encerra")
+    print("  status     → mostra status")
+    if NEXUS_DISPONIVEL:
+        print("  🤖 NexusAgent: memória persistente e auto-evolução")
+    print()
 
-            # ==================================================
-            # Comando status
-            # ==================================================
+    while True:
+        try:
+            mensagem = input("Você: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nNEXUS_AI: Até logo!")
+            break
 
-            if mensagem.lower() == "status":
+        if not mensagem:
+            continue
+
+        if mensagem.lower() in ("sair", "exit", "quit"):
+            print("NEXUS_AI: Até logo, Washington!")
+            break
+
+        if mensagem.lower() == "status":
+            print("\n" + "=" * 50)
+            print("  STATUS DA NEXUS_AI")
+            print("=" * 50)
+            print(f"  NexusAgent disponível: {NEXUS_DISPONIVEL}")
+            if CONHECIMENTO_PATH and CONHECIMENTO_PATH.exists():
                 try:
-                    from provedores.deephat import ProvedorDeepHat
-
-                    deephat = ProvedorDeepHat()
-
-                    print("\n" + "=" * 50)
-                    print("  STATUS DA NEXUS_AI")
-                    print("=" * 50)
-
-                    print(
-                        f"  DeepHat disponível : "
-                        f"{deephat.disponivel()}"
-                    )
-
-                    print(
-                        "  Servidor           : "
-                        "http://127.0.0.1:8080"
-                    )
-
-                except Exception as erro:
-                    print(f"  DeepHat: erro ao verificar ({erro})")
-
-                # Ollama permanece apenas como informação de
-                # compatibilidade enquanto outros módulos antigos
-                # ainda puderem utilizá-lo.
+                    with open(CONHECIMENTO_PATH, 'r', encoding='utf-8') as f:
+                        dados = json.load(f)
+                        print(f"  Fatos aprendidos (fallback): {len(dados)}")
+                except:
+                    pass
+            if NEXUS_DISPONIVEL and NEXUS_CMD:
                 try:
-                    from provedores.ollama import ProvedorOllama
+                    result = subprocess.run(NEXUS_CMD + ["status"], capture_output=True, text=True, timeout=5)
+                    print(result.stdout.strip())
+                except:
+                    print("  Não foi possível obter status detalhado do NexusAgent.")
+            print("=" * 50 + "\n")
+            continue
 
-                    ollama = ProvedorOllama()
+        # --- PROCESSAMENTO NORMAL ---
+        print("\n" + "=" * 50)
+        print(f"  Processando: {mensagem[:60]}..." if len(mensagem) > 60 else f"  Processando: {mensagem}")
+        print("=" * 50 + "\n")
 
-                    print(
-                        f"  Ollama disponível  : "
-                        f"{ollama.disponivel()}"
-                    )
-
-                    print(
-                        f"  Modelo Ollama      : "
-                        f"{ollama.modelo}"
-                    )
-
-                except Exception:
-                    print("  Ollama              : não configurado")
-
-                print("=" * 50)
-                print()
-
-                continue
-
-            # ==================================================
-            # Processamento da mensagem
-            # ==================================================
-
-            try:
+        try:
+            if NEXUS_DISPONIVEL:
+                resposta = chamar_nexus(mensagem)
+                # Se a resposta for None ou contiver erro, usa fallback
+                if resposta is None or (isinstance(resposta, str) and "Erro" in resposta):
+                    print("⚠️ NexusAgent não forneceu resposta direta. Usando fallback...")
+                    if AGENT_KB_DISPONIVEL:
+                        resposta = agent_kb_solve(mensagem)
+                    else:
+                        resposta = nexus.processar(mensagem)
+            elif AGENT_KB_DISPONIVEL:
+                resposta = agent_kb_solve(mensagem)
+            else:
                 resposta = nexus.processar(mensagem)
 
-                print(f"\nNEXUS_AI: {resposta}\n")
+            print(f"\nNEXUS_AI: {resposta}\n")
 
-                # ==================================================
-                # Atalho: guardar nome automaticamente
-                # ==================================================
+        except Exception as erro:
+            print(f"\n❌ Erro: {erro}\n")
 
-                if (
-                    "meu nome é" in mensagem.lower()
-                    or "me chamo" in mensagem.lower()
-                ):
-                    # Já tratado pelo executor,
-                    # mas mantemos este ponto para futuras expansões.
-                    pass
-
-            except Exception as erro:
-                print(
-                    "\nNEXUS_AI: Ocorreu um erro durante "
-                    "o processamento."
-                )
-
-                print(f"Detalhes: {erro}\n")
-
-    finally:
-        # ==========================================================
-        # Encerramento automático do DeepHat
-        # ==========================================================
-
-        print("\nNEXUS_AI: encerrando servidor DeepHat...")
-        parar_deephat()
-
+    parar_deephat()
 
 if __name__ == "__main__":
     main()
